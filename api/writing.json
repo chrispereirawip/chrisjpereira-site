@@ -1,9 +1,18 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 78,
+ "count": 79,
  "writing": [
+  {
+   "id": "w-c7332221",
+   "date": "2026-11-30",
+   "platform": "LinkedIn",
+   "title": "Chinese companies hate Chinese government subsidies more than you do",
+   "title_en": "Competition built China's solar lead. Subsidies built the glut.",
+   "url": "https://www.linkedin.com/pulse/chinese-companies-hate-government-subsidies-more-than-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-kqi2c/",
+   "summary": "Solar costs fell around 90% in a decade because hundreds of Chinese companies fought each other on price in places like Hefei, Wuxi and Changzhou, not because Beijing planned it. Then local governments handed out land, tax breaks and cheap loans, outsiders from toymakers to garment makers piled in, and the result was overcapacity, clawbacks, losses and trade fights. China isn't one actor: every company has to take the subsidy if its rival does. Chinese business owners want competition, not subsidies, and the lesson for the West is its own: the market works, and government interference does not."
+  },
   {
    "id": "w-508cb567",
    "date": "2026-11-25",
