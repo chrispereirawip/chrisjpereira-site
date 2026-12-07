@@ -63,3 +63,4 @@ User-agent: YouBot
 Allow: /
 
 Sitemap: https://chrisjpereira.com/sitemap.xml
+Sitemap: https://chrisjpereira.com/sitemap-video.xml

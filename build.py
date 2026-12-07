@@ -9,6 +9,7 @@ engines and AI crawlers without running JavaScript), and regenerates the
 coverage structured data (<script id="ld-coverage">) on the English page.
 """
 import footer
+import videos  # YouTube-hosted videos: player, watch pages, VideoObject data (videos.py)
 import html, json, re, sys
 
 SITE = "https://chrisjpereira.com"
@@ -181,7 +182,9 @@ def media_li(m, i, lang):
             alt = ("Chris Pereira on " + m[2]) if lang == "en" else ("彭家荣在" + m[2])
             pic = '<div class="mpics">' + "".join('<img src="' + ("" if lang == "en" else "../") + esc(p) + '" alt="' + esc(alt) + '" width="1000" height="562" loading="lazy">' for p in m[12]) + "</div>"
         aud = ""
-        if len(m) > 13 and m[13]:
+        if videos.yt_id(m):
+            aud = videos.player(m, lang)
+        elif len(m) > 13 and m[13]:
             src = "/" + m[13].lstrip("/")
             if src.endswith(".mp4"):
                 poster = src[:-4] + ".jpg"
@@ -284,6 +287,7 @@ def coverage_ld(MEDIA, WRITING):
         if w[5]:
             node["abstract"] = w[5]
         graph.append(node)
+    graph.extend(videos.ld_nodes(MEDIA))
     graph.insert(0, {"@id": PERSON, "subjectOf": subj})
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
 
@@ -341,7 +345,7 @@ def lists_js(lang, wmore, more):
             'var sb=li.querySelector(".sumbtn"),sm=li.querySelector(".sum");if(sb&&sm&&sm.hidden)sb.click();'
             'li.classList.add("hit");setTimeout(function(){li.scrollIntoView({block:"center"})},60);setTimeout(function(){li.classList.remove("hit")},2600)}'
             'deep();window.addEventListener("hashchange",deep);'
-            "})();\n</script>")
+            "})();" + videos.JS + "\n</script>")
 
 
 CITY_EN = {"上海": "Shanghai", "深圳": "Shenzhen", "北京": "Beijing", "广州": "Guangzhou", "杭州": "Hangzhou", "苏州": "Suzhou", "香港": "Hong Kong", "新加坡": "Singapore", "成都": "Chengdu", "郑州": "Zhengzhou", "三亚": "Sanya", "迪拜": "Dubai", "里斯本": "Lisbon", "柏林": "Berlin", "伦敦": "London", "纽约": "New York", "拉斯维加斯": "Las Vegas", "线上": "Online"}
@@ -618,3 +622,4 @@ if __name__ == "__main__":
     shop.build()
     import ideas  # Ideas page /ideas/ and /zh/ideas/ (ideas.py; content in data/ideas_*.html)
     ideas.build()
+    videos.build()  # watch pages /video/<slug>/ and sitemap-video.xml
