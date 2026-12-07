@@ -170,7 +170,7 @@ def build():
         summ = pairs_html(sp)
         src = ""
         if m[6]:
-            src += '<a href="' + esc(m[6]) + '" target="_blank" rel="noopener">Original broadcast ↗</a>'
+            src += '<a href="' + esc(m[6]) + '" target="_blank" rel="noopener">Original source ↗</a>'
         src += '<a href="https://youtu.be/' + vid + '" target="_blank" rel="noopener">Watch on YouTube ↗</a>'
         src += '<a href="/#' + B.media_id(m) + '">All media appearances →</a>'
         ld = {"@context": "https://schema.org", "@graph": [
