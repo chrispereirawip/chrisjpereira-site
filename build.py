@@ -144,6 +144,16 @@ def post_li(m, i, lang):
             + lbl + '</span><span class="what' + (" zh" if lang == "zh" else "") + '">' + esc(title) + "</span>" + b + sm + "</li>")
 
 
+OUTLET_TR = json.load(open("data/outlet_en.json", encoding="utf-8"))
+
+
+def outlet_span(name):
+    """Outlet cell: a Chinese outlet name gets its English name on a second line (Chris, 7 Dec 2026)."""
+    en = OUTLET_TR.get(name, "")
+    return ('<span class="outlet" title="' + esc(name) + (' / ' + esc(en) if en else '') + '">' + esc(name)
+            + (('<span class="oen">' + esc(en) + '</span>') if en else '') + '</span>')
+
+
 def media_li(m, i, lang):
     if (m[4] or "") == "post":
         return post_li(m, i, lang)
@@ -178,8 +188,8 @@ def media_li(m, i, lang):
         sm = '<div class="sum" hidden>' + pic + aud + sum_p(q) + attr + links + "</div>"
     date = d_en(m[0]) if lang == "en" else d_zh(m[0])
     cls = ' class="x"' if i >= MLIMIT else ""
-    return ("<li" + cls + ' id="' + media_id(m) + '"><time datetime="' + m[0] + '">' + date + '</time><span class="outlet" title="' + esc(m[2]) + '">'
-            + esc(m[2]) + "</span>" + d + b + sm + "</li>")
+    return ("<li" + cls + ' id="' + media_id(m) + '"><time datetime="' + m[0] + '">' + date + '</time>' + outlet_span(m[2])
+            + d + b + sm + "</li>")
 
 
 def src_label(s, lang):
