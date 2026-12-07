@@ -183,6 +183,7 @@ def media_li(m, i, lang):
             pic = '<div class="mpics">' + "".join('<img src="' + ("" if lang == "en" else "../") + esc(p) + '" alt="' + esc(alt) + '" width="1000" height="562" loading="lazy">' for p in m[12]) + "</div>"
         aud = ""
         if videos.yt_id(m):
+            pic = ""  # the video cover replaces the still photo
             aud = videos.player(m, lang)
         elif len(m) > 13 and m[13]:
             src = "/" + m[13].lstrip("/")
