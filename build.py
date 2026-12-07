@@ -183,8 +183,13 @@ def media_li(m, i, lang):
         aud = ""
         if len(m) > 13 and m[13]:
             src = "/" + m[13].lstrip("/")
-            aud = ('<audio class="maud" controls preload="none" src="' + esc(src) + '"></audio>'
-                   + '<a href="' + esc(src) + '" download>' + ("Download the audio ↓" if lang == "en" else "下载音频 ↓") + "</a>")
+            if src.endswith(".mp4"):
+                poster = src[:-4] + ".jpg"
+                aud = ('<video class="mvid" controls preload="none" playsinline poster="' + esc(poster) + '" src="' + esc(src) + '"></video>'
+                       + '<a href="' + esc(src) + '" download>' + ("Download the video ↓" if lang == "en" else "下载视频 ↓") + "</a>")
+            else:
+                aud = ('<audio class="maud" controls preload="none" src="' + esc(src) + '"></audio>'
+                       + '<a href="' + esc(src) + '" download>' + ("Download the audio ↓" if lang == "en" else "下载音频 ↓") + "</a>")
         sm = '<div class="sum" hidden>' + pic + aud + sum_p(q) + attr + links + "</div>"
     date = d_en(m[0]) if lang == "en" else d_zh(m[0])
     cls = ' class="x"' if i >= MLIMIT else ""
