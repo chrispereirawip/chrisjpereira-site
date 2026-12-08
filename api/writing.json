@@ -1,9 +1,18 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 84,
+ "count": 85,
  "writing": [
+  {
+   "id": "w-fe19c4c1",
+   "date": "2026-12-08",
+   "platform": "LinkedIn",
+   "title": "In 10 years, you'll fly to Shenzhen instead of Chinese companies flying to Vegas",
+   "title_en": "Blocking people at the border doesn't stop the business. It moves it.",
+   "url": "https://www.linkedin.com/pulse/10-years-youll-fly-shenzhen-instead-chinese-companies-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-ygkcc/",
+   "summary": "About 40% of our clients heading to CES have been refused US visas, mostly executives and engineers in AI and robotics, and visas are just the tip of the iceberg of restrictions, tariffs, lists and sanctions. My prediction: in 10 years, buyers, investors and partners will fly to Shenzhen instead of Chinese companies flying to Vegas. It is already happening: interest from companies wanting to enter China quadrupled at our firm this year, led by Korea, Japan, Germany and the Middle East, while Canada and the UK are nowhere to be seen. Government interference doesn't stop business, it just moves it; if the West wants to compete, it needs open markets and competition."
+  },
   {
    "id": "w-16ad4d08",
    "date": "2026-12-04",
