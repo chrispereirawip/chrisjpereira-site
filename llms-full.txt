@@ -409,6 +409,9 @@ Past stages: IFA Berlin 2026 (keynote and panel), WTO Public Forum, Geneva, Web 
 - 2026-01 · CKGSB Knowledge · Facing uncertainty: DJI’s future amid US regulations · https://english.ckgsb.edu.cn/knowledge/article/dji-growth-challenges-under-us-drone-regulations/
   - "This transition—from a 'flying camera' to a 'mobile sensor'—is central to its future relevance"
   - "The main constraints will be political rather than technical. Market access and trust will be key,"
+- 2026-01 · China Daily · Chinese firms sweep awards at CES · https://www.chinadaily.com.cn/a/202601/08/WS695f0943a310d6866eb329c1.html
+  - "AI itself is no longer the primary selling point for leading brands."
+  - Summary: China Daily (8 Jan 2026, Lia Zhu in Las Vegas) reported on Chinese companies winning CES Innovation Awards at CES 2026, quoting Chris as a CES Innovation Awards judge and CEO of iMpact.
 - 2026-01 · CGTN · Artificial intelligence transforms work, life and entertainment at 2026 Consumer Electronics Show · https://news.cgtn.com/news/2026-01-08/CES-2026-AI-transforms-work-life-and-entertainment-1JLt9Czba00/share_amp.html
   - "We're seeing a major shift in views towards Chinese companies in 2026,"
   - Summary: Paraphrased: Pereira said China's execution capabilities have become more prominent.
