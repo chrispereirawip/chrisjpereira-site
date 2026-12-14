@@ -2,8 +2,17 @@
  "updated": "2026-12-14",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 87,
+ "count": 88,
  "writing": [
+  {
+   "id": "w-debc8495",
+   "date": "2026-12-14",
+   "platform": "LinkedIn",
+   "title": "China is more worried about Chinese bots than you are",
+   "title_en": "Fake AI content hit Chinese consumers first, and China has been cracking down on it all year",
+   "url": "https://www.linkedin.com/pulse/china-more-worried-chinese-bots-than-you-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-yy7ec/",
+   "summary": "The West worries about Chinese bots swaying Western opinion, but the bigger China bot problem is in China, aimed at Chinese consumers. In March, CCTV's 315 Gala exposed agencies flooding the internet with planted articles and fake reviews to get products recommended by AI chatbots, a practice called GEO. China responded first: DeepSeek opened its search engine on 17 October with public authority and quality scores that filter out GEO manipulation, the Cyberspace Administration of China named GEO as AI data poisoning, and regulators in Guangzhou and Shenzhen fined two firms. Fierce competition between Chinese AI apps pushed them to act too. The West is following, with Google extending its spam policies to AI Overviews in May. It isn't East vs West but a common mission to protect consumers from fake advertising; if a machine wrote your content, the machine will skip it."
+  },
   {
    "id": "w-4240d7bd",
    "date": "2026-12-09",
