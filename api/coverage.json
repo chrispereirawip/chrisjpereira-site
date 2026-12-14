@@ -2,8 +2,74 @@
  "updated": "2026-12-14",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 251,
+ "count": 256,
  "coverage": [
+  {
+   "id": "m-7b1db350",
+   "date": "2026-12",
+   "outlet": "ADAPTIVE LEADERS",
+   "title": "Chipping Away at “the Long Game” of Trust 一点一滴，赢得长久信任",
+   "kind": "feature",
+   "language": "EN",
+   "url": "https://mp.weixin.qq.com/s/uUieyjWj_rv6reXIpDoJOA",
+   "quotes": [
+    "\"I had a couple hundred meetings with people before we signed our first client.\"",
+    "\"They came back over the following years as they saw that I was still here and survived.\""
+   ],
+   "summary": "领导力咨询机构 Adaptive Leaders 在公众号发表中英双语文章（2026年12月10日），以彭家荣创办美讯的经历开篇：签下第一个客户之前，他见了两百多位潜在客户，很多人拒绝或没有回复，但几年后看到美讯依然在经营，陆续回来成为客户。文章用其 EMMA 框架说明：信任是无法直接掌控的“成果”，而主动约人喝咖啡、保持联系是可以掌控的“驱动因素”；公司多年稳健经营，提升的是对他的“可靠性”信任。 EN:  Leadership consultancy Adaptive Leaders opens a bilingual article (10 Dec 2026) with Chris's story of founding iMpact: a couple of hundred meetings before the first client signed, many of them ending in a no or no reply, and many of those people coming back as clients in later years once they saw the company had survived. Using its EMMA framework, the piece frames trust as an outcome you can't control and taking people for coffee and keeping in touch as the driver you can, with the company's survival building his reliability over time."
+  },
+  {
+   "id": "m-2e54f946",
+   "date": "2026-12",
+   "outlet": "深圳走出去战略合作联盟（出海福地在福田）",
+   "title": "出海，从福田出发丨中德机器人与智能制造产业对接会顺利举办",
+   "kind": "speaking",
+   "language": "中文",
+   "url": "https://mp.weixin.qq.com/s/9K6_5lOjbdisZY-ESsop_Q",
+   "quotes": [
+    "“非常高兴能与来自萨克森州的优秀德国企业家代表团相聚深圳。GCS很荣幸接待各位，也希望大家通过此次交流有所收获。”"
+   ],
+   "summary": "EN: \"We're delighted to welcome this delegation of outstanding German entrepreneurs from Saxony to Shenzhen. GCS is honoured to host you, and we hope everyone gets a lot out of the exchange.\" 公众号「出海福地在福田」转载深圳走出去战略合作联盟稿件（2026年12月10日）：GCS中德机器人与智能制造产业对接会在深圳福田区服务贸易出海领航中心举行，由美讯、Saxony Trade & Invest、深圳市走出去战略合作联盟、政经事（Roadlink GLB）等联合举办。彭家荣致辞欢迎萨克森州企业代表团；IFA首席执行官Leif Lindner出席并表示“中国创新已不再是欧洲的客人，而是站在舞台中央”。双方围绕人形机器人、工业AI、联合研发和欧洲市场拓展进行商务对接。 EN:  Futian district's going-global account, republishing the Shenzhen Going Global Strategic Cooperation Alliance (10 Dec 2026), reports on the GCS China–Germany Robotics and Smart Manufacturing matchmaking event in Futian, Shenzhen, co-hosted by iMpact, Saxony Trade & Invest, the alliance and Roadlink GLB. Chris welcomed the Saxony delegation; IFA CEO Leif Lindner said Chinese innovation is no longer Europe's guest but stands at the centre of the stage. Compani"
+  },
+  {
+   "id": "m-6b116267",
+   "date": "2026-12",
+   "outlet": "启迪之星三亚",
+   "title": "“引智汇自贸 科创兴三亚”海智计划活动圆满结束！",
+   "kind": "speaking",
+   "language": "中文",
+   "url": "https://mp.weixin.qq.com/s/7Hx3tXyvo-HPXM4XYIFuHw",
+   "quotes": [],
+   "summary": "Paraphrased: 企业出海不只是产品输出，更要完成信任体系搭建；科创企业应从单纯产品外销，走向构建海外市场品牌认知，建立可持续的全球化信任根基。 EN: Going global isn't just exporting products; companies have to build a system of trust. Tech companies should move from simply selling products abroad to building brand recognition in overseas markets and a lasting foundation of trust. 启迪之星三亚报道（2026年12月12日）：12月11日至12日，三亚市科协指导、启迪之星（三亚）主办的“引智汇自贸 科创兴三亚”海智计划（创业营）活动举行。彭家荣作《从自贸港出发：科创企业出海，从卖出去到被信任》主题分享，并与另两位专家一起获聘海智计划启迪之星（三亚）工作站导师；次日到三亚崖州湾科技城走访科创企业。 EN:  Tus Star Sanya reported (12 Dec 2026) on its Overseas Talent Programme start-up camp in Sanya on 11–12 December, guided by the Sanya Association for Science and Technology. Chris gave a talk, \"From the free trade port: tech companies going global, from selling to being trusted\", and was appointed a mentor of the programme's Tus Star (Sanya) workstation; the next day the experts visited tech companies in Yazhou Bay S"
+  },
+  {
+   "id": "m-cdb1d5b2",
+   "date": "2026-12",
+   "outlet": "里斯品类创新战略咨询",
+   "title": "美讯创始人彭家荣：跨越文化的信任",
+   "kind": "speaking",
+   "language": "中文",
+   "url": "https://mp.weixin.qq.com/s/0mwlOXZNaQ8ptpyXOwZFqg",
+   "quotes": [
+    "“如果每个人都说他们优势是供应链的话，等于你没有优势。”",
+    "“你要是在海外把自己定位为‘出海企业’的话，你已经把自己定位为外国人。”",
+    "“我越说我优秀，你越觉得我不优秀。”",
+    "“你的竞争对手再便宜也不会进了。”",
+    "“最后最重要的建议：多交朋友，广结善缘，为世界贡献。”"
+   ],
+   "summary": "EN: \"If everyone says their advantage is the supply chain, then you have no advantage.\" EN: \"If you position yourself overseas as a company 'going overseas', you've already positioned yourself as a foreigner.\" EN: \"The more I tell you I'm great, the less you believe it.\" EN: \"However cheap your competitor is, they won't get in.\" EN: \"My last and most important advice: make more friends, build goodwill widely, and contribute to the world.\" 里斯战略咨询发布彭家荣11月14日在上海“2026未来品类之王发布盛典暨艾·里斯百年诞辰纪念活动”上的演讲实录（2026年12月6日）。他讲了三件事：出海正进入产品、品牌之后的第三阶段——本土化建设；信任分制度、能力、文化、情感四种，越往文化和情感走越有效，多数中国企业停留在能力信任；以饭桌夹菜、德国客户饭局等例子说明文化和情感信任如何形成壁垒；并以自己童年对日本的好感说明，中国企业在海外的成功会让下一代对中国有好感。 EN:  Ries Strategy Consulting published the transcript (6 Dec 2026) of Chris's talk at its Future Category Kings gala in Shanghai on 14 November. He argued that going global is entering a third stage after products and brands: building locally. "
+  },
+  {
+   "id": "m-6a3aca61",
+   "date": "2026-12",
+   "outlet": "河南日报",
+   "title": "做强枢纽经济 链通区域发展——“空中丝路”经贸合作平行论坛侧记",
+   "kind": "quoted",
+   "language": "中文",
+   "url": "https://dzb.henandaily.cn/html5/2026-12/06/content_12_1822770.htm",
+   "quotes": [],
+   "summary": "Paraphrased: 彭家荣笑言自己是“半个河南老乡”，建议郑州做强枢纽经济，以生态链协同为抓手，依托“空中丝路”集聚产业链资源，搭建高效联动的全球供应链合作体系。 EN: Joking that he is \"half a Henan local\", Chris suggested Zhengzhou build its hub economy around ecosystem collaboration, using the Air Silk Road to gather industry-chain resources and build an efficient, connected global supply-chain network. 《河南日报》第03版（2026年12月6日）报道12月5日在郑州举行的“空中丝路”经贸合作平行论坛（2026年郑州—卢森堡“空中丝绸之路”国际合作论坛系列活动）。彭家荣在圆桌对话中发言，提到早年在郑州大学求学的经历。 EN:  Henan Daily (page 3, 6 Dec 2026) reports on the Air Silk Road trade cooperation forum held in Zhengzhou on 5 December, part of the 2026 Zhengzhou–Luxembourg Air Silk Road International Cooperation Forum. Chris spoke on the roundtable, recalling his student years at Zhengzhou University."
+  },
   {
    "id": "m-6103db2e",
    "date": "2026-12",

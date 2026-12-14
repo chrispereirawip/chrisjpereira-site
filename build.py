@@ -242,6 +242,9 @@ def writing_li(w, i, lang):
     if w[5]:
         tail = ('<a href="' + esc(w[4]) + '" target="_blank" rel="noopener">' + LBL[lang]["a"] + "</a>") if w[4] \
             else ('<p class="wxnote">' + UI[lang]["wx"] + "</p>" if w[1] == "WeChat" else "")
+        if len(w) > 7 and str(w[7]).startswith("http"):  # same piece also on Substack: w[7] = Substack URL
+            tail = (('<a href="' + esc(w[4]) + '" target="_blank" rel="noopener">' + ("Read on LinkedIn ↗" if lang == "en" else "在领英阅读 ↗") + "</a>") if w[4] else "") \
+                + '<a href="' + esc(w[7]) + '" target="_blank" rel="noopener">' + ("Read on Substack ↗" if lang == "en" else "在 Substack 阅读 ↗") + "</a>"
         sm = '<div class="sum" hidden><p>' + esc(w[5]) + "</p>" + tail + "</div>"
     date = d_en(w[0]) if lang == "en" else d_zh(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""

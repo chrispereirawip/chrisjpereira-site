@@ -2,8 +2,17 @@
  "updated": "2026-12-14",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 86,
+ "count": 87,
  "writing": [
+  {
+   "id": "w-4240d7bd",
+   "date": "2026-12-09",
+   "platform": "WeChat",
+   "title": "创业者，别急着找投资人，先去找客户",
+   "title_en": "Rejections from customers are worth more than chats with investors",
+   "url": "https://mp.weixin.qq.com/s/mFRdiqlaL606opG6EuqT2g",
+   "summary": "Advice from my mentoring sessions with founders at Web Summit Lisbon. Build trust before awareness: after you meet someone, they will ask AI whether you can be trusted. Send fewer sales pitches and build real relationships; a first message can just be \"Saw you're at Web Summit, coffee?\" In iMpact's first year I met about 200 prospects and almost all said no, yet many became clients over the next six years, and today nearly all our new clients come through referrals. Don't give away equity too early: I paid a 30% revenue share to people who brought us clients. And don't fight competitors over a grain of rice when there may be a company 20,000 times bigger outside the room. Spend less time impressing investors and more time meeting real customers."
+  },
   {
    "id": "w-fe19c4c1",
    "date": "2026-12-08",
