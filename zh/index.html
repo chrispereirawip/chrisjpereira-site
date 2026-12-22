@@ -407,6 +407,20 @@ h1 .en{display:block;font-size:.3em;font-weight:500;letter-spacing:.06em;color:v
 @media (max-width:860px){.kit .contact{order:-1}}
 .kitfacts .v{font-size:16.5px!important;line-height:1.35}
 .kitnote{margin:14px 0 0;font-family:var(--display);font-size:14px;color:var(--muted)}
+
+/* About + media kit as one section (Chris, 22 Dec 2026): story, roles, books, then bio/photos/contact */
+.ab-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ab-story p{margin:0 0 16px;max-width:60ch}
+.ab-story .aboutphoto{margin:0}
+.ab-h{font-size:22px;margin:36px 0 16px;padding-top:28px;border-top:1px solid var(--hair)}
+.ab-roles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ab-roles .venture{align-content:start}
+.ab-books{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ab-books .books{margin-top:0;padding-top:0;border-top:0}
+.ab-books .bklaunch{margin:0}
+.ab-kit{margin-top:36px;padding-top:28px;border-top:1px solid var(--hair)}
+.ab-kit .ab-h{margin:8px 0 20px;padding-top:0;border-top:0}
+@media (max-width:900px){.ab-story,.ab-books{grid-template-columns:1fr;gap:24px}.ab-roles{grid-template-columns:1fr}}
 </style>
 <link rel="alternate" type="application/json" title="CGBB Website Trust Credential" href="/.well-known/trust.json">
 </head>
@@ -879,31 +893,30 @@ h1 .en{display:block;font-size:.3em;font-weight:500;letter-spacing:.06em;color:v
   <section id="about">
     <div class="wrap">
       <div class="head"><div><span class="label">从多伦多到深圳</span><h2>关于彭家荣</h2></div></div>
-      <div class="about">
+      <div class="ab-story">
         <div>
           <p>我在多伦多长大，在约克大学攻读英国文学，之后来到郑州学习中文，毕业于郑州大学汉语言文学专业。随后在苏州工作多年，帮助西方企业对接中国供应链伙伴，之后加入深圳华为，负责全球公共事务工作。</p>
-          <p>疫情期间，我在纽约创立美讯 iMpact，2023年在深圳设立办公室。目前常驻新加坡，并在西交利物浦大学国际商学院授课。香港科技大学MBA。</p>
+          <p>2020年，我在纽约创立美讯 iMpact，2023年在深圳设立办公室。目前常驻新加坡，并在西交利物浦大学国际商学院授课。香港科技大学MBA。</p>
+        </div>
+        <figure class="aboutphoto"><img src="../img/fireside-jinjiang.webp" width="800" height="533" alt="彭家荣在金匠奖CMO俱乐部炉边对话中"><figcaption>炉边对话，金匠奖CMO俱乐部</figcaption></figure>
+      </div>
+      <h3 class="ab-h">现任职务</h3>
+      <div class="ventures ab-roles">
+          <div class="venture"><span class="vrole">创始人兼首席执行官 · 2020年创立</span><b>美讯 iMpact</b><p>帮助中国企业在海外建立信任，帮助国际企业在中国开展业务，服务涵盖公关传播、活动与培训。已服务500多家品牌，在纽约和深圳设有办公室。</p><p class="vaward">荣获2026中国企业全球影响力评价“新质服务商”年度案例（中国出海企业协作联盟、界面财联社、南华早报）</p><a href="https://www.impact5r.com" target="_blank" rel="noopener">impact5r.com ↗</a></div>
+          <div class="venture"><span class="vrole">创始人</span><b>Global Connect Show</b><p>系列活动品牌，在CES、IFA等国际展会上，帮助创新品牌与国际媒体、买家和投资人面对面交流。</p><a href="https://www.globalconnect.show" target="_blank" rel="noopener">globalconnect.show ↗</a></div>
+          <div class="venture"><span class="vrole">创始主席</span><b>品信会 <span lang="en">CGBB</span></b><p>行业组织，致力于制定衡量与建立品牌信任的标准。</p><a href="https://cgbb.org" target="_blank" rel="noopener">cgbb.org ↗</a></div>
+      </div>
+      <h3 class="ab-h">著作</h3>
+      <div class="ab-books">
           <div class="books" id="books">
             <div class="bk"><img src="../img/book-trust.webp" width="400" height="604" alt="彭家荣著作《信任》封面"><div><h3>《信任》</h3><p>中国企业全球化的黄金钥匙<span class="pub">深圳出版社，2026年</span></p><a class="bkbuy" href="/zh/books/">购买签名版 <span aria-hidden="true">→</span></a></div></div>
             <div class="bk"><img src="../img/book-rebuild.webp" width="400" height="581" alt="彭家荣著作《新出海》封面"><div><h3>《新出海》</h3><p>中企海外本土化实战手册<span class="pub">中国人民大学出版社，2025年</span></p></div></div>
           </div>
           <figure class="bklaunch"><img src="../img/trust-launch.webp" width="900" height="696" loading="lazy" alt="彭家荣在《信任》新书签售会"><figcaption>《信任》新书签售会</figcaption></figure>
-          <p class="dl"><a href="#press">完整简介与新闻照片 →</a></p>
-        </div>
-        <div class="ventures">
-          <figure class="aboutphoto"><img src="../img/fireside-jinjiang.webp" width="800" height="533" alt="彭家荣在金匠奖CMO俱乐部炉边对话中"><figcaption>炉边对话，金匠奖CMO俱乐部</figcaption></figure>
-          <h3 class="vhead">现任职务</h3>
-          <div class="venture"><span class="vrole">创始人兼首席执行官 · 2020年创立</span><b>美讯 iMpact</b><p>咨询集团，通过公关传播、活动与培训，帮助企业在新市场建立信任。已服务500多家品牌，在纽约和深圳设有办公室。</p><p class="vaward">荣获2026中国企业全球影响力评价“新质服务商”年度案例（中国出海企业协作联盟、界面财联社、南华早报）</p><a href="https://www.impact5r.com" target="_blank" rel="noopener">impact5r.com ↗</a></div>
-          <div class="venture"><span class="vrole">创始人</span><b>Global Connect Show</b><p>系列活动品牌，在CES、IFA等国际展会上，帮助创新品牌与国际媒体、买家和投资人面对面交流。</p><a href="https://www.globalconnect.show" target="_blank" rel="noopener">globalconnect.show ↗</a></div>
-          <div class="venture"><span class="vrole">创始主席</span><b>品信会 <span lang="en">CGBB</span></b><p>行业组织，致力于制定衡量与建立品牌信任的标准。</p><a href="https://cgbb.org" target="_blank" rel="noopener">cgbb.org ↗</a></div>
-        </div>
       </div>
-    </div>
-  </section>
-
-  <section id="press" class="alt">
-    <div class="wrap">
-      <div class="head"><div><span class="label">媒体、活动主办方与企业客户</span><h2>媒体资料与联系</h2></div></div>
+      <div class="ab-kit" id="press">
+      <span class="label">媒体、活动主办方与企业客户</span>
+      <h3 class="ab-h">媒体资料与联系</h3>
       <div class="kit">
         <div class="bio">
           <span class="label" style="color:var(--muted)">简介</span>
@@ -931,6 +944,7 @@ h1 .en{display:block;font-size:.3em;font-weight:500;letter-spacing:.06em;color:v
           <div class="socials"><a href="https://www.linkedin.com/in/chrisjpereira" target="_blank" rel="noopener">领英 ↗</a><a href="https://insightsfromchina.substack.com" target="_blank" rel="noopener">Substack ↗</a><a href="https://www.youtube.com/@OutsideLookingWest" target="_blank" rel="noopener">YouTube ↗</a><a href="/zh/ideas/">观点 ↗</a><a href="https://baike.baidu.com/item/%E5%BD%AD%E5%AE%B6%E8%8D%A3/57120710" target="_blank" rel="noopener">百度百科 ↗</a></div>
           <div class="qrow"><span class="k">媒体引用</span><a class="v" href="/quotes/">按主题浏览语录（附出处）→</a></div>
         </div>
+      </div>
       </div>
     </div>
   </section>
@@ -973,6 +987,7 @@ document.querySelector(".fchips").addEventListener("click",function(e){var b=e.t
 box.addEventListener("click",function(e){var a=e.target.closest("a[data-id]");if(!a)return;var id=a.dataset.id;if(id.indexOf("idea-")===0){e.preventDefault();var li=document.getElementById(id);li.classList.add("open","hit");li.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){li.classList.remove("hit")},2600)}});
 document.querySelectorAll(".ideas>li").forEach(function(li){var d=li.querySelector(":scope>div");if(d&&!d.querySelector(".imore")){var s=document.createElement("span");s.className="imore";s.textContent=MORE+" ▾";d.appendChild(s)}li.addEventListener("click",function(e){if(e.target.closest("a"))return;li.classList.add("open")})});
 })();</script>
+
 
 
 
