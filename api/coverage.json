@@ -2,7 +2,7 @@
  "updated": "2026-12-23",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 258,
+ "count": 260,
  "coverage": [
   {
    "id": "m-980cbcaf",
@@ -143,6 +143,17 @@
     "\"The summit may be over, but the conversations I heard in coffee shops and factory offices will continue.\""
    ],
    "summary": "Chris's monthly column for Yicai Global (1 Dec 2026), written after APEC week in Shenzhen. Much of the real work of the week happened in cafés and factory offices, where overseas buyers, founders and delegations from Germany, Italy, the Middle East and Southeast Asia were deciding whether to work together. Twenty years ago Shenzhen mostly made products sold under other companies' names; now its firms build their own brands for overseas customers, often starting on marketplaces, their own websites or Kickstarter before moving to distributors, local teams and stores. Marketplaces lend a new brand trust it hasn't earned yet, but distributors and employees need the brand to earn it directly. He makes the same point to foreign executives in China: speak to Chinese journalists, because visibility builds trust. Shenzhen has built infrastructure for fast prototyping and production, and APEC week"
+  },
+  {
+   "id": "m-ffcc6052",
+   "date": "2026-12",
+   "outlet": "中华网",
+   "title": "哈佛商业评论 × 数字100 × 美讯：世界不是中国市场的延长线",
+   "kind": "feature",
+   "language": "中文",
+   "url": "https://tech.china.com/articles/20261201/202612011987839.html",
+   "quotes": [],
+   "summary": "Paraphrased: 大家总觉得“关系”是中国市场独有的规则，事实上，全世界的商业都讲究信任链接，只是形式不一样。 EN: People tend to think \"guanxi\" is a rule unique to the Chinese market. In fact, business everywhere runs on trust; only the form differs. Paraphrased: 近些年出海企业的核心诉求已经转变：从单纯追求知名度，转向深耕可信度。 EN: What companies going global want most has changed in recent years, from simply chasing awareness to building credibility. Paraphrased: AI生成的内容大多基于过往信息，缺少前瞻性，很难捕捉鲜活、一线的街头信息。 EN: Most AI-generated content is based on past information. It lacks foresight and struggles to pick up what is happening on the street. 《哈佛商业评论》“新增长100问”访谈（中华网2026年12月1日刊发），哈佛商业评论中国新媒体主编麻震敏对话数字100创始人、总裁张彬和彭家荣，谈出海的底层逻辑、品牌信任和本地洞察。文章指出，把国内的打法原样搬到海外往往失效；落地海外最核心的能力，是持续倾听本地用户、和本地生态对话，也就是“喝咖啡的能力”。 EN:  An interview in Harvard Business Review China's \"100 Questions on New Growth\" series, published on China.com on 1 Dec 2026. Ma Zhenmin, HBR China's new media editor-in-chief, t"
   },
   {
    "id": "m-e3dd84ea",
@@ -2406,6 +2417,21 @@
    "summary": "As firms seek to mitigate geopolitical risks, some have tried to shed their China affiliations. Many Chinese firmscontemplating operations in the US ask if they should set up their businesses in Singapore or America first becausethey fear they won't be treated fairly otherwise, said Chris Pereira, Chief Executive Officer of consultancy ilMpact."
   },
   {
+   "id": "m-adccd281",
+   "date": "2024-05",
+   "outlet": "TK观察（TT123）",
+   "title": "TK观察专访丨这个老外比中国人更懂中国品牌出海",
+   "kind": "interview",
+   "language": "中文",
+   "url": "https://www.tt123.com/t/rrOzlwxS",
+   "quotes": [
+    "“跟一个本地人喝咖啡可能比你花十万美金去做推广更值钱！”",
+    "“最大的缺点其实不是产品和服务，就是我们对跨文化管理、跨文化的理解。”",
+    "“没有穿好衣服的产品是不值钱的。”"
+   ],
+   "summary": "EN: \"Having coffee with a local person may be worth more than spending US$100,000 on promotion!\" EN: \"The biggest weakness isn't really products or services. It is our understanding of cross-cultural management and other cultures.\" EN: \"A product that isn't well dressed isn't worth much.\" TK观察专访（TT123，2024年5月16日）。彭家荣谈中国工厂从代工走向品牌：把品牌看作产品的必要成本，先做好英文名和英文介绍，再在海外找到能长期陪跑的本地人；欧美七成消费在线下，线上做起来后要由本地代表去建立渠道和关系；中东和欧洲都由很多差别很大的国家组成，不能当成一个市场。 EN:  An interview with TK Observer (TT123, 16 May 2024) on Chinese factories moving from contract manufacturing to their own brands. Chris advises treating brand as a necessary product cost, getting the English name and introduction right first, then finding a local person who will stay for the long run. He says 70% of consumption in Europe and the US is offline, so once online sales work, a local representative should build channels and relationships, and that Eu"
+  },
+  {
    "id": "m-e6f489ae",
    "date": "2024-05",
    "outlet": "i黑马",
@@ -2497,7 +2523,7 @@
     "“我们希望把深圳的精神带到海外去支持中国企业。”",
     "“美讯解决的，是怎么把管理模式、品牌推广的能力转换成新的文化、新的语言，然后影响本地人。”"
    ],
-   "summary": "EN: \"We hope to bring the Shenzhen spirit overseas to support Chinese companies.\" EN: \"What iMpact solves is how to translate management models and brand promotion capabilities into a new culture and a new language, and then influence local people.\""
+   "summary": "EN: \"We hope to bring the Shenzhen spirit overseas to support Chinese companies.\" EN: \"What iMpact solves is how to translate management models and brand promotion capabilities into a new culture and a new language, and then influence local people.\" 虎嗅视频（2024年4月17日）：huxiu.com/article/2918366.html EN: Video on Huxiu (17 Apr 2024): huxiu.com/article/2918366.html"
   },
   {
    "id": "m-75d12f43",
