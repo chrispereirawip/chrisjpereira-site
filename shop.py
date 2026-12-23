@@ -10,10 +10,11 @@ import json
 import os
 
 import footer
+import menu
 
 # CGBB line next to the Buy button (Chris, 2026-11-07)
-TRUST_EN = '<p class="small trustln"><span aria-hidden="true">✓</span> <a href="https://cgbb.org/verify/?d=chrisjpereira.com" target="_blank" rel="noopener">CGBB Member: verify this site at cgbb.org</a></p>'
-TRUST_ZH = '<p class="small trustln"><span aria-hidden="true">✓</span> <a href="https://cgbb.org/verify/?d=chrisjpereira.com" target="_blank" rel="noopener">CGBB 会员：在 cgbb.org 核验本网站</a></p>'
+TRUST_EN = '<p class="small trustln"><span aria-hidden="true">✓</span> <a href="https://cgbb.org/verify/?d=chrisjpereira.com" target="_blank" rel="noopener">CGBB Member: verify this site at cgbb.org</a> (Chris is CGBB\'s founding chairman)</p>'
+TRUST_ZH = '<p class="small trustln"><span aria-hidden="true">✓</span> <a href="https://cgbb.org/verify/?d=chrisjpereira.com" target="_blank" rel="noopener">CGBB 会员：在 cgbb.org 核验本网站</a>（彭家荣为品信会创始主席）</p>'
 TRUST_CSS = '.trustln{margin-top:6px}.trustln span{color:#A40706;font-weight:700}.trustln a{color:inherit;text-decoration:underline;text-underline-offset:2px}'
 
 API = "https://www.globalconnect.show/api/pay"
@@ -25,7 +26,7 @@ T = {
         "lang": "en", "home": "/", "path": "/books/", "other": "/zh/books/", "other_label": "中文", "img": "/img/",
         "title": "Books by Chris Pereira | Trust 《信任》",
         "desc": "Trust by Chris Pereira. The second English edition, rewritten for readers outside China, is out now as an e-book and a paperback. Signed copies of the Chinese edition 《信任》 (Shenzhen Publishing House, 2026) ship within mainland China.",
-        "nav": [("/#media", "In the Media"), ("/#writing", "My Writing"), ("/#speaking", "Speaking"), ("/#training", "Training"), ("/books/", "Books"), ("/#about", "About")],
+        "nav": [("/#media", "In the Media"), ("/#writing", "My Writing"), ("/ideas/", "Ideas"), ("/#speaking", "Speaking"), ("/#training", "Training"), ("/books/", "Books"), ("/#about", "About")],
         "contact": "Contact", "label": "Books",
         "h1": "Trust <span class=\"zh\" lang=\"zh-Hans\">《信任》</span>",
         "sub": "The Golden Key to Going Global",
@@ -72,7 +73,7 @@ T = {
         "lang": "zh-CN", "home": "/zh/", "path": "/zh/books/", "other": "/books/", "other_label": "EN", "img": "/img/",
         "title": "彭家荣著作 | 《信任》作者签名版",
         "desc": "订购彭家荣《信任：中国企业全球化的黄金钥匙》作者签名版（深圳出版社，2026），寄送范围为中国大陆。英文版电子书与纸质版已上市。",
-        "nav": [("/zh/#media", "媒体报道"), ("/zh/#writing", "我的文章"), ("/zh/#speaking", "演讲"), ("/zh/#training", "培训"), ("/zh/books/", "书籍"), ("/zh/#about", "关于")],
+        "nav": [("/zh/#media", "媒体报道"), ("/zh/#writing", "我的文章"), ("/zh/ideas/", "观点"), ("/zh/#speaking", "演讲"), ("/zh/#training", "培训"), ("/zh/books/", "书籍"), ("/zh/#about", "关于")],
         "contact": "联系", "label": "书籍",
         "h1": "<span class=\"hang\">《</span>信任》",
         "sub": "中国企业全球化的黄金钥匙",
@@ -447,7 +448,7 @@ def page(k):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap">
 <script type="application/ld+json">{ld}</script>
-<style>{CSS}{footer.CSS}{TRUST_CSS}</style>
+<style>{CSS}{footer.CSS}{TRUST_CSS}.nextbk{{margin:28px 0 36px;font-family:var(--display);font-size:17px;line-height:1.5}}</style>
 <link rel="alternate" type="application/json" title="CGBB Website Trust Credential" href="/.well-known/trust.json">
 </head>
 <body>
@@ -484,6 +485,7 @@ def page(k):
     </div>
     <div class="toc"><h3>{t['ena_toc_h']}</h3>{toc}<p class="end">{t['ena_end']}</p></div>
   </section>
+  <p class="nextbk">{"下一本书正在写作中：<b>The Shenzhen Civil War</b>。" if k == 'zh' else "In progress: my next book, <b>The Shenzhen Civil War</b>."} <a href="mailto:inquiries@chrisjpereira.com">inquiries@chrisjpereira.com</a></p>
 
   <section class="about">
     <figure><img src="{t['img']}trust-launch.webp" width="900" height="696" loading="lazy" alt="Chris Pereira holding Trust 《信任》 at the book launch"><figcaption>{t['launch_cap']}</figcaption></figure>
@@ -499,6 +501,7 @@ def page(k):
 {footer.html('zh' if k == 'zh' else 'en')}
 <script>{js}</script>
 <script defer src="/a.js"></script>
+{menu.html('zh' if k == 'zh' else 'en')}
 </body>
 </html>
 """

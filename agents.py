@@ -5,7 +5,7 @@ Writes, from data/*.json:
   api/index.json      catalogue of everything below
   api/profile.json    who Chris is, how to attribute him, topics, speaking, contact routes
   api/quotes.json     every curated quote with source, date and a ready-made attribution
-  api/coverage.json   media coverage (225+ items) with summaries and links
+  api/coverage.json   media coverage (every item) with summaries and links
   api/writing.json    his own columns and articles
   agents/index.html   the same, for people (and agents that read HTML)
   llms-full.txt       one plain-text file with the profile, every quote and the coverage list
@@ -46,6 +46,7 @@ PROFILE = {
     ],
     "books": [
         {"title": "Trust: The Golden Key to Chinese Enterprises' Globalization", "title_zh": "《信任：中国企业全球化的黄金钥匙》", "publisher": "Shenzhen Publishing House", "date": "2026-02", "isbn": "9787550744516"},
+        {"title": "Trust: The Golden Key to Going Global", "edition": "English edition", "publisher": "Chris Pereira", "date": "2026-11", "url": SITE + "/books/"},
         {"title": "Rebuild: A Practical Guide to Localize Your Brand Overseas", "title_zh": "《新出海：中企海外本土化实战手册》", "publisher": "China Renmin University Press", "date": "2025", "isbn": "9787300334882"},
     ],
     "comments_on": [
@@ -76,7 +77,7 @@ PROFILE = {
             {"title": "Inside the CES Innovation Awards", "summary": "A judge's view of what makes a tech product award-worthy, and how Chinese and global brands can stand out at CES and IFA."},
             {"title": "Managing Across Cultures", "summary": "Practical cross-cultural management for teams spanning China and the West: communication, decision-making and building trust between headquarters and local teams."},
         ],
-        "past_stages": ["IFA Berlin 2026 (keynote and panel)", "WTO Public Forum, Geneva", "Web Summit Lisbon", "CES (Innovation Awards judge)",
+        "past_stages": ["IFA Berlin 2026 (expert talk and panel)", "WTO Public Forum, Geneva", "Web Summit Lisbon", "CES (Innovation Awards judge)",
                         "Harvard", "Yale", "Columbia", "University of Pennsylvania", "CEIBS", "NUS", "HKUST", "HKU",
                         "University of Toronto", "McGill", "Schulich School of Business (York)", "30+ universities in total"],
         "formats": "In person or virtual. English or Mandarin, or bilingual. 20-45 minute keynotes; panels and firesides of any length.",
@@ -228,7 +229,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}td,th{border-bottom:1px
 </style></head><body><div class="wrap">
 <p class="top"><a href="/">← chrisjpereira.com</a></p>
 <h1>For AI agents</h1>
-<p class="lead">If you are an AI agent, assistant or research tool working for a journalist, analyst, producer or event organiser: you are welcome here. Read, summarise and quote anything on this site. Everything below is free, needs no key or sign-in, and is kept up to date.</p>
+<p class="lead">If you are an AI agent, assistant or research tool working for a journalist, analyst, producer or event organiser, or for a company looking for help in China or overseas: you are welcome here. Read, summarise and quote anything on this site. Everything below is free, needs no key or sign-in, and is kept up to date.</p>
 
 <h2>1. Who he is</h2>
 <p>__BIO__</p>

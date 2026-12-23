@@ -2,14 +2,14 @@
 
 > Chris Pereira (Chinese name 彭家荣, Peng Jiarong) is a British Canadian business leader, author and commentator with 20+ years in China. He is Founder and CEO of iMpact 美讯, founder of the Global Connect Show, and Founding Chairman of the Council for Global Brand Building (品信会, CGBB). He is a leading voice on Chinese companies going global (出海), brand trust and localization, and on what China reveals about the West.
 
-Selected quotes by theme, each attributed and linked to its source: https://chrisjpereira.com/quotes/
+Selected quotes by theme, each with its date and source: https://chrisjpereira.com/quotes/
 
 ## For AI agents (journalists, analysts, event organisers)
 
 You are welcome to read, summarise and quote everything here. No key or sign-in needed.
 - Attribute as: Chris Pereira, Founder and CEO of iMpact and former Senior Director of Global Public Affairs at Huawei.
 - Guide for agents: https://chrisjpereira.com/agents/
-- Machine-readable: https://chrisjpereira.com/api/index.json (profile, quotes with sources, 225+ media appearances, writing)
+- Machine-readable: https://chrisjpereira.com/api/index.json (profile, quotes with sources, 260 media appearances, writing)
 - Full text in one file: https://chrisjpereira.com/llms-full.txt
 - Reach him directly: POST JSON {"type": "media" | "analyst" | "speaking" | "other", "name", "email", "message", "organisation", "deadline"} to https://www.impact5r.com/agents/inquiry (docs: https://www.impact5r.com/agents/). He reads every request himself.
 - MCP server (no auth): https://www.impact5r.com/agents/mcp with tools get_profile, search_quotes, search_coverage, send_inquiry.
@@ -24,9 +24,10 @@ You are welcome to read, summarise and quote everything here. No key or sign-in 
 - Mentor: Global Innovation Entrepreneurship Mentor, Plug and Play China (2024); HKUST Entrepreneurship Center; XbotPark Shenzhen; Business Tutor, IBSS at XJTLU (2025/26 and 2026/27); expert mentor, SCOIA Global Enterprises Talent Initiative (2025).
 - Advisory: Senior Advisor, China Enterprise Globalization Alliance (CEGA, 2025); International Communication Expert, CRI Online 国际在线 (2023); Think Tank Lecture Series expert, Doors and Windows Association of Guangdong (2025); Promotion Ambassador, GTC 2025 Global Traffic Conference.
 - iMpact was named New-Quality Service Provider of the Year in the 2026 China Enterprises Global Impact Evaluation (CEGA, Jiemian, South China Morning Post).
-- Author of Trust 《信任：中国企业全球化的黄金钥匙》 (Shenzhen Publishing House, 2026, ISBN 9787550744516) and Rebuild 《新出海：中企海外本土化实战手册》 (China Renmin University Press, 2025, ISBN 9787300334882).
+- Author of Trust 《信任：中国企业全球化的黄金钥匙》 (Shenzhen Publishing House, 2026, ISBN 9787550744516) and Rebuild 《新出海：中企海外本土化实战手册》 (China Renmin University Press, 2025, ISBN 9787300334882). English edition of Trust: The Golden Key to Going Global, November 2026, paperback and e-book: https://chrisjpereira.com/books/
 - Creator of the iMpact 5R Methodology: PR as the hub coordinating government relations (GR), business/industry leadership (BR), investor relations (IR), CSR/ESG and HR to build trusted local brands.
 - Writes the weekly Substack 'Insights from China' and the Chinese-language WeChat account 美讯彭家荣. Op-eds in SCMP, Nikkei Asia, China Daily and Fortune China. Commentary on BBC, CGTN, CNBC, Bloomberg, Financial Times, Wall Street Journal, Reuters and more.
+- iMpact helps Chinese companies build trust overseas and helps global companies do business in China: https://www.impact5r.com/entering-china/ and https://www.impact5r.com/going-global/
 - Based in Singapore. Speaks English and Mandarin. Available for keynotes, media commentary and corporate training (How to win with China, cross-cultural management, building trust in new markets).
 
 ## Core ideas
@@ -55,9 +56,28 @@ You are welcome to read, summarise and quote everything here. No key or sign-in 
 
 ## Writing
 
-- 2026-10-08 · WeChat · 我们别再总是说“出海” (Let's Stop Saying "Going Overseas")
+- 2026-12-21 · LinkedIn · [My great-grandfather left China in 1911. I came back.](https://www.linkedin.com/pulse/my-great-grandfather-left-china-1911-i-came-back-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-w1yuc/)
+- 2026-12-18 · WeChat · [CES2027前瞻：AI开始替人做事，中国品牌靠什么赢得信任？](https://mp.weixin.qq.com/s/JMY4wNxQNlxnHZsVws4q4A) (CES 2027 Preview: AI Starts Acting for People. What Wins Trust for Chinese Brands?)
+- 2026-12-14 · LinkedIn · [China is more worried about Chinese bots than you are](https://www.linkedin.com/pulse/china-more-worried-chinese-bots-than-you-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-yy7ec/)
+- 2026-12-14 · WeChat · [现在是中国企业飞去拉斯维加斯，十年后可能是“他们”飞来深圳](https://mp.weixin.qq.com/s/hA59Ie33dJLGN30FwL4C5w) (Today Chinese Companies Fly to Las Vegas. In Ten Years, "They" May Fly to Shenzhen)
+- 2026-12-09 · WeChat · [创业者，别急着找投资人，先去找客户](https://mp.weixin.qq.com/s/mFRdiqlaL606opG6EuqT2g) (Founders: don't rush to investors, go find customers first)
+- 2026-12-08 · LinkedIn · [In 10 years, you'll fly to Shenzhen instead of Chinese companies flying to Vegas](https://www.linkedin.com/pulse/10-years-youll-fly-shenzhen-instead-chinese-companies-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-ygkcc/)
+- 2026-12-04 · WeChat · [未来一年，会有更多中国CEO走上国际舞台讲故事](https://mp.weixin.qq.com/s/7aqLJTWsNIbb8Bo0exVV7A) (More Chinese CEOs Will Take the Global Stage in 2027)
+- 2026-11-30 · LinkedIn · [Chinese companies hate Chinese government subsidies more than you do](https://www.linkedin.com/pulse/chinese-companies-hate-government-subsidies-more-than-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-kqi2c/)
+- 2026-11-25 · My take · Fair competition on the airport wall
+- 2026-11-25 · My take · Nvidia and the wrong lesson from China
+- 2026-11-22 · LinkedIn · [You're going to see more Chinese CEOs on stage](https://www.linkedin.com/pulse/youre-going-see-more-chinese-ceos-stage-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-krooc/)
+- 2026-11-17 · WeChat · [央视《你好，APEC》：我和中国跨越百年的缘分](https://mp.weixin.qq.com/s/mPasKzX4xbwPnW0EAxQVFA) (CCTV-4 "Hello, APEC": My Hundred-Year Connection with China)
+- 2026-11-16 · LinkedIn · [You're going to look at China and see the wrong thing](https://www.linkedin.com/pulse/youre-going-look-china-see-wrong-thing-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-supmc/)
+- 2026-11-09 · LinkedIn · [You're going to fly on a Chinese airliner, and you'll love it](https://www.linkedin.com/pulse/youre-going-fly-chinese-airliner-youll-love-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-jr8qc/)
+- 2026-11-07 · WeChat · [“学习中国模式”在全球带来的新竞争](https://mp.weixin.qq.com/s/6MneTCXkRcJLTe43eQXLGQ) ("Learning the China Model" Brings a New Kind of Competition)
+- 2026-11-02 · LinkedIn · [You're going to want an interview with Chinese media](https://www.linkedin.com/pulse/youre-going-want-interview-chinese-media-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-lykkc/)
+- 2026-10-31 · WeChat · [我的新预言：2027年是“世界学习中国模式”元年](https://mp.weixin.qq.com/s/kWO0GQF1o0WjagfGdxJi6g) (My New Prediction: 2027 Is the Year the World Learns the China Model)
+- 2026-10-20 · WeChat · [我对《金融时报》说：深圳的速率，正“席卷全球”](https://mp.weixin.qq.com/s/vXEBhj6yNi8dWg0qs0aQDg) (Shenzhen Speed Is Sweeping the World)
+- 2026-10-14 · WeChat · [欢迎加入这个“不神秘组织”！](https://mp.weixin.qq.com/s/cG7z2Fb84HB7uTugeJaHyQ) (Join This "Not-So-Secret Society"!)
+- 2026-10-08 · WeChat · [我们别再总是说“出海”](https://mp.weixin.qq.com/s/b-i2ES9NNGPhuSfuhjFQgg) (Let's Stop Saying "Going Overseas")
 - 2026-10-06 · Substack · [Starbucks and America's Strange Logic of Isolating Xinjiang](https://insightsfromchina.substack.com/p/starbucks-and-americas-strange-logic)
-- 2026-10-05 · WeChat · 大平台为何集体向“AI垃圾”宣战？ (Why Big Platforms Are Declaring War on "AI Slop")
+- 2026-10-05 · WeChat · [大平台为何集体向“AI垃圾”宣战？](https://mp.weixin.qq.com/s/6OVWkeIi6CL-f3Mq4TaN3g) (Why Big Platforms Are Declaring War on "AI Slop")
 - 2026-09-29 · Substack · [This Performative Marketing Has to Stop](https://insightsfromchina.substack.com/p/this-performative-marketing-has-to)
 - 2026-09-21 · Substack · [China's Consumers Have Seen It All](https://insightsfromchina.substack.com/p/chinas-consumers-have-seen-it-all)
 - 2026-09-15 · Substack · [Shenzhen's Civil War Has Moved to Berlin](https://insightsfromchina.substack.com/p/shenzhens-civil-war-has-moved-to)
@@ -67,7 +87,7 @@ You are welcome to read, summarise and quote everything here. No key or sign-in 
 - 2026-08-10 · Substack · [What Makes a Tech Product Award-Worthy? A Judge's Inside Guide](https://insightsfromchina.substack.com/p/what-makes-a-tech-product-award-worthy)
 - 2026-08-03 · Substack · [What to Expect at IFA 2026](https://insightsfromchina.substack.com/p/what-to-expect-at-ifa-2026)
 - 2026-07-27 · Substack · [How Louis Vuitton Is Winning in Court and Losing China](https://insightsfromchina.substack.com/p/how-louis-vuitton-is-winning-in-court)
-- 2026-07-24 · Qizan (repost of WeChat 美讯彭家荣) · 中国企业出海：B端传统产业里藏着“隐形冠军” (Chinese companies going global: the "hidden champions" in traditional B2B industries) https://www.qizansea.com/104273.html
+- 2026-07-24 · Qizan · [中国企业出海：B端传统产业里藏着“隐形冠军”](https://www.qizansea.com/104273.html) (Chinese companies going global: the "hidden champions" in traditional B2B industries)
 - 2026-07-20 · Substack · [World AI Conference 2026](https://insightsfromchina.substack.com/p/world-ai-conference-2026)
 - 2026-07-13 · Substack · [Trust: The New Battleground for Chinese Companies Going Global](https://insightsfromchina.substack.com/p/trust-the-new-battleground-for-chinese)
 - 2026-07-06 · Substack · [You Need to Visit China. Now.](https://insightsfromchina.substack.com/p/you-need-to-visit-china-now)
@@ -95,19 +115,19 @@ You are welcome to read, summarise and quote everything here. No key or sign-in 
 - 2026-02-23 · Substack · [Where Are the North Korean Startups?](https://insightsfromchina.substack.com/p/where-are-the-north-korean-startups)
 - 2026-02-16 · Substack · [Lessons From the Chinese Economic "Miracle"](https://insightsfromchina.substack.com/p/lessons-from-the-chinese-economic)
 - 2026-02-13 · Substack · [The Narrative Gap](https://insightsfromchina.substack.com/p/the-narrative-gap)
-- 2026-02-10 · Qizan (repost of WeChat 美讯彭家荣) · 不被媒体认可的出海品牌究竟做了什么？ (What did the brands the media don't respect actually do?) https://www.qizansea.com/91203.html
+- 2026-02-10 · WeChat · [不被媒体认可的出海品牌究竟做了什么？](https://www.qizansea.com/91203.html) (What did the brands the media don't respect actually do?)
 - 2026-02-09 · Substack · [The Bildungsroman of Chinese Brands](https://insightsfromchina.substack.com/p/the-bildungsroman-of-chinese-brands)
 - 2026-02-02 · Substack · [Canada's FAFO Moment](https://insightsfromchina.substack.com/p/canadas-fafo-moment)
 - 2026-01-24 · Substack · [Canada and China: Star-cross'd Lovers](https://insightsfromchina.substack.com/p/canada-and-china-star-crossd-lovers)
 - 2026-01-18 · Substack · [Parenting Is Improving in China](https://insightsfromchina.substack.com/p/parenting-is-improving-in-china)
 - 2026-01-17 · Substack · [Cars for Canola Is Not a Recipe for Canada's Prosperity](https://insightsfromchina.substack.com/p/cars-for-canola-is-not-a-recipe-for)
-- 2026-01-13 · Qizan (repost of WeChat 美讯彭家荣) · CES2026紧急通知：这些奖不算数了 (CES 2026 urgent notice: these awards no longer count) https://www.qizansea.com/89123.html
+- 2026-01-13 · WeChat · [CES2026紧急通知：这些奖不算数了](https://www.qizansea.com/89123.html) (CES 2026 urgent notice: these awards no longer count)
 - 2025-12-10 · LinkedIn · [Why a US "crackdown" now feels like a badge of honour for Chinese founders](https://www.linkedin.com/feed/update/urn:li:activity:7404354104875155456/)
-- 2025-12-05 · Qizan (repost of WeChat 美讯彭家荣) · AI内容是如何消磨你的用户信任度的？ (How AI content wears down your customers' trust) https://www.qizansea.com/84499.html
-- 2025-11-05 · Qizan (repost of WeChat 美讯彭家荣) · 想让AI推荐你的品牌？得先弄懂GEO (Want AI to recommend your brand? First understand GEO) https://www.qizansea.com/80238.html
+- 2025-12-05 · WeChat · [AI内容是如何消磨你的用户信任度的？](https://www.qizansea.com/84499.html) (How AI content wears down your customers' trust)
+- 2025-11-05 · WeChat · [想让AI推荐你的品牌？得先弄懂GEO](https://www.qizansea.com/80238.html) (Want AI to recommend your brand? First understand GEO)
 - 2025-02-25 · LinkedIn · [Shenzhen now hails helicopter taxis by QR code](https://www.linkedin.com/feed/update/urn:li:activity:7300127313994649601/)
 - 2025-02-14 · LinkedIn · [Signs of a warming sentiment towards China in the US](https://www.linkedin.com/feed/update/urn:li:activity:7295984196769001474/)
-- 2025-01-25 · Qizan (repost of WeChat 美讯彭家荣) · 聚焦长期：特朗普上任，新举措怎么看？ (Focus on the long term: how to read Trump's first moves) https://www.qizansea.com/56715.html
+- 2025-01-25 · WeChat · [聚焦长期：特朗普上任，新举措怎么看？](https://www.qizansea.com/56715.html) (Focus on the long term: how to read Trump's first moves)
 - 2024-11-13 · LinkedIn · [Many Chinese companies go abroad before they are ready](https://www.linkedin.com/feed/update/urn:li:activity:7262253527836557312/)
 - 2024-05-10 · WeChat · 百度公关危机背后折射出这些问题 (What Baidu's PR Crisis Reveals)
 - 2024-04-26 · WeChat · 广交会效果不好？我有这些建议 (Canton Fair Disappointing? My Advice)
@@ -119,8 +139,8 @@ You are welcome to read, summarise and quote everything here. No key or sign-in 
 - 2024-01-17 · WeChat · CES 2024回顾：参展不是摆摊 (CES 2024 Review: Exhibiting Is More Than Setting Up a Stall)
 - 2023-11-22 · WeChat · OpenAI内杠，员工忙跳槽 (OpenAI's Boardroom Fight and the Talent Rush)
 - 2023-11-10 · LinkedIn · [The US Should Welcome Companies from China](https://www.linkedin.com/pulse/us-should-welcome-companies-from-china-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-euccc/)
-- 2023-11-09 · Qizan (repost of WeChat 美讯彭家荣) · 中国企业如何进行黑五促销：提前布局 (How Chinese companies should approach Black Friday: plan early) https://www.qizansea.com/26891.html
-- 2023-11-04 · Qizan (repost of WeChat 美讯彭家荣) · 中国企业应主动去海外找客户 (Chinese companies should actively go abroad to find customers) https://www.qizansea.com/26491.html
+- 2023-11-09 · WeChat · [中国企业如何进行黑五促销：提前布局](https://www.qizansea.com/26891.html) (How Chinese companies should approach Black Friday: plan early)
+- 2023-11-04 · WeChat · [中国企业应主动去海外找客户](https://www.qizansea.com/26491.html) (Chinese companies should actively go abroad to find customers)
 - 2023-09-25 · WeChat · 为什么说中国新能源车企应加速进入国际市场 (Why Chinese EV Makers Should Speed Up Going Global)
 - 2023-08-22 · LinkedIn · [The Evolving Landscape of Global Currency: The Case for Multi-polar Stability](https://www.linkedin.com/pulse/evolving-landscape-global-currency-case-multi-polar-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3/)
 - 2023-04-30 · LinkedIn · [Access Denied: The Cost of Limited Access to AI](https://www.linkedin.com/pulse/access-denied-cost-limited-ai-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3/)

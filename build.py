@@ -85,6 +85,8 @@ def sum_p(t):
         if x.startswith("EN: "):
             out.append('<p class="en">' + esc(x[4:]) + "</p>")
         else:
+            if has_zh(x):  # Chinese paragraphs carry Chinese labels (visitor review, 23 Dec 2026)
+                x = re.sub(r"^Paraphrased: ", "转述：", re.sub(r"^Summary: ", "摘要：", x))
             out.append("<p" + (' class="zh"' if has_zh(x) else "") + ">" + esc(x) + "</p>")
     return "".join(out)
 
@@ -506,14 +508,14 @@ __FOOTCSS__
 <body>
 <header class="bar"><div class="wrap">
   <a class="mark" href="/"><span class="seal" lang="zh-Hans">彭家荣</span>Chris Pereira</a>
-  <nav class="nav" aria-label="Sections"><a href="/#media">In the Media</a><a href="/#writing">My Writing</a><a href="/#speaking">Speaking</a><a href="/#training">Training</a><a href="/books/">Books</a><a href="/#about">About</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="/#media">In the Media</a><a href="/#writing">My Writing</a><a href="/ideas/">Ideas</a><a href="/#speaking">Speaking</a><a href="/#training">Training</a><a href="/books/">Books</a><a href="/#about">About</a></nav>
   <a class="btn" href="/#contact">Contact</a>
 </div></header>
 <main>
   <div class="wrap intro">
     <div class="ihead">
       <div><span class="label">Quotes</span><h1>Straight talk on China, trust and global brands</h1></div>
-      <p class="lede">Selected quotes from Chris Pereira's interviews, talks and op-eds, each linked to the original source. Journalists are welcome to cite them with attribution.</p>
+      <p class="lede">Selected quotes from Chris Pereira's interviews, talks and op-eds, each with its date and source, and a link where the original is public. Journalists are welcome to cite them with attribution.</p>
     </div>
     <nav class="toc" aria-label="Themes"><ul>__TOC__</ul></nav>
   </div>
@@ -526,6 +528,7 @@ __SECTIONS__
 </main>
 __FOOTER__
 <script>document.addEventListener("click",function(e){var m=e.target.closest(".more");if(m){var li=m.parentNode,d=li.querySelector(".det"),o=d.hidden;d.hidden=!o;li.classList.toggle("open",o);m.setAttribute("aria-expanded",o?"true":"false");m.textContent=o?"Less":"More";return}var b=e.target.closest(".showall");if(b){var ul=b.previousElementSibling,on=ul.classList.toggle("all");b.textContent=on?"Show less":b.dataset.label;if(!on)b.closest("section").scrollIntoView({behavior:"smooth"})}});</script>
+__MENU__
 <script defer src="/a.js"></script>
 </body>
 </html>
@@ -599,7 +602,7 @@ def build_quotes(QUOTES, robots):
         {"@type": "Person", "@id": PERSON, "name": "Chris Pereira", "alternateName": "彭家荣", "url": SITE + "/"}]}
     html_out = (QUOTES_PAGE.replace("__ROBOTS__", robots).replace("__TOC__", "".join(toc)).replace("__SECTIONS__", "\n".join(secs))
                 .replace("__LD__", json.dumps(ld, ensure_ascii=False, separators=(",", ":")))
-                .replace("__FOOTCSS__", footer.CSS).replace("__FOOTER__", footer.html("en")))
+                .replace("__FOOTCSS__", footer.CSS).replace("__MENU__", __import__("menu").html("en")).replace("__FOOTER__", footer.html("en")))
     import os
     os.makedirs("quotes", exist_ok=True)
     open("quotes/index.html", "w", encoding="utf-8").write(html_out)
