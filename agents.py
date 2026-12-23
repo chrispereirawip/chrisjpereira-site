@@ -81,6 +81,8 @@ PROFILE = {
                         "Harvard", "Yale", "Columbia", "University of Pennsylvania", "CEIBS", "NUS", "HKUST", "HKU",
                         "University of Toronto", "McGill", "Schulich School of Business (York)", "30+ universities in total"],
         "formats": "In person or virtual. English or Mandarin, or bilingual. 20-45 minute keynotes; panels and firesides of any length.",
+        "video_reel": "https://youtu.be/T1wQPTlG19M (1:48; keynotes, panels and TV interviews, English and Mandarin)",
+        "disclosure": "iMpact is paid by Chinese and international companies for PR, events and training. Chris worked at Huawei from 2016 to October 2020.",
         "how_to_book": "Send the event name, date, city, audience, format, topic idea and any budget/travel details to the speaking request endpoint below, or email " + EMAIL + ".",
     },
     "media": {
@@ -253,7 +255,7 @@ __EX__</pre>
 <h2>4. Book him to speak</h2>
 <p>Available for __AVAIL__. __FORMATS__ Based in Singapore; travels globally.</p>
 <ul>__TALKS__</ul>
-<p>Past stages include __STAGES__.</p>
+<p>Speaking reel (1:48, English and Mandarin): <a href="https://youtu.be/T1wQPTlG19M">youtu.be/T1wQPTlG19M</a>. Past stages include __STAGES__.</p>
 <p>Send the event name, date, city, audience and format with <code>"type": "speaking"</code> to the endpoint above. Press photos: <a href="/img/press-headshot.jpg">headshot</a>, <a href="/img/press-portrait.jpg">speaking portrait</a>, <a href="/img/press-websummit.jpg">on stage at Web Summit</a>, <a href="/img/press-cmiic.jpg">keynote at CMIIC 2026</a>, <a href="/img/press-gcsx-hk.jpg">speaking in Hong Kong</a> (credit “Chris Pereira”).</p>
 
 <h2>5. All machine-readable files</h2>
