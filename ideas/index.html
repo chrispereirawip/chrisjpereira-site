@@ -411,18 +411,21 @@ footer{background:var(--red-deep);color:#fff}footer .wrap{padding-top:18px;paddi
 .kitnote{margin:14px 0 0;font-family:var(--display);font-size:14px;color:var(--muted)}
 
 /* About + media kit as one section (Chris, 22 Dec 2026): story, roles, books, then bio/photos/contact */
-.ab-story{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
-.ab-story p{margin:0 0 16px;max-width:60ch}
+.ab-story{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.ab-story p{margin:0 0 16px;max-width:none}
 .ab-story .aboutphoto{margin:0}
 .ab-h{font-size:22px;margin:36px 0 16px;padding-top:28px;border-top:1px solid var(--hair)}
 .ab-roles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ab-roles .venture{align-content:start}
-.ab-books{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:start}
+.ab-books{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:40px;align-items:start}
+.ab-books .bk{grid-template-columns:118px minmax(0,1fr);gap:20px;align-items:start}
+.ab-kit .kit{gap:40px}
 .ab-books .books{margin-top:0;padding-top:0;border-top:0}
 .ab-books .bklaunch{margin:0}
 .ab-kit{margin-top:36px;padding-top:28px;border-top:1px solid var(--hair)}
 .ab-kit .ab-h{margin:8px 0 20px;padding-top:0;border-top:0}
 @media (max-width:900px){.ab-story,.ab-books{grid-template-columns:1fr;gap:24px}.ab-roles{grid-template-columns:1fr}}
+@media (max-width:560px){.ab-books .bk{grid-template-columns:1fr;gap:12px}}
 </style>
 <link rel="alternate" type="application/json" href="/api/index.json" title="Machine-readable profile, quotes and coverage for AI agents">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt">
