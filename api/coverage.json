@@ -2,8 +2,24 @@
  "updated": "2026-12-26",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 260,
+ "count": 261,
  "coverage": [
+  {
+   "id": "m-86d70253",
+   "date": "2026-12",
+   "outlet": "CGTN",
+   "title": "Chinese AI in 2026: who is leading the AI race?",
+   "kind": "tv",
+   "language": "EN",
+   "url": "",
+   "quotes": [
+    "\"They're really running two different races in some ways.\"",
+    "\"In the next 10, 20, 30 years, we're going to see world models and real physical AI take the spotlight, and that's where China is really going to shine.\"",
+    "\"Restrictions, tariffs, all these market barriers hurt in the short term, but in the long run, they really backfire on the market that's trying to shut down competition.\"",
+    "\"We're all talking about AI these days, but we shouldn't forget the human connection.\""
+   ],
+   "summary": "Live on CGTN's China 24 with Diego Laje (25 December 2026, from Los Angeles), Chris says the US still leads on the most advanced AI models, while China leads in many ways in putting AI to work in factories and ports. About three in five of the industrial robots installed worldwide in 2025 went to Chinese factories, according to the International Federation of Robotics. He expects software to hold most of the value in the short term and physical AI, such as robots, to earn the most in the coming decades. Chris, who worked at Huawei for four years, says export controls hurt in the short term but push China to innovate in the long run. Asked about China's biggest vulnerability in 2027, he points to trust: the next stage is finding win-win solutions overseas and building human connection. He also argues there is more to gain from US-China cooperation than from animosity."
+  },
   {
    "id": "m-980cbcaf",
    "date": "2026-12",
