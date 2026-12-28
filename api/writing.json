@@ -1,9 +1,18 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 91,
+ "count": 92,
  "writing": [
+  {
+   "id": "w-ee01bce6",
+   "date": "2026-12-28",
+   "platform": "LinkedIn",
+   "title": "You're going to want to sell to China.",
+   "title_en": "My professor survived the Cultural Revolution. China's kids want to spend.",
+   "url": "https://www.linkedin.com/pulse/youre-going-want-sell-china-chris-pereira-%E5%BD%AD%E5%AE%B6%E8%8D%A3-w7roc/",
+   "summary": "When I was a student at Zhengzhou University around 2005, one of our professors told the class what it was like to grow up during the Cultural Revolution. His generation worked and saved. Today's young people grew up with plenty and are willing to spend. Household spending is about 40% of China's economy, against 68% in the US, and I think the RMB is undervalued. Nobody knows when China becomes a consumer market, but it takes time to find partners and build trust, so I'd start before everyone else does."
+  },
   {
    "id": "w-57b86e26",
    "date": "2026-12-21",
