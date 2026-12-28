@@ -2,8 +2,24 @@
  "updated": "2026-12-28",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 262,
+ "count": 263,
  "coverage": [
+  {
+   "id": "m-cc0df371",
+   "date": "2026-12",
+   "outlet": "BBC",
+   "title": "BBC World Service Newsday: Singapore charges Megaspeed, and the US chip export bill",
+   "kind": "interview",
+   "language": "EN",
+   "url": "https://www.bbc.co.uk/programmes/w1730c1s94542nm",
+   "quotes": [
+    "\"I often view Singapore as a safe harbour in a crazy world.\"",
+    "\"American and Chinese companies would do better if they had more opportunities to work together.\"",
+    "\"I think the US might be shooting itself in the foot in some ways by increasing the market barriers.\"",
+    "\"The markets that are more open will be more prosperous in the future.\""
+   ],
+   "summary": "Live on BBC World Service's Newsday (28 December 2026), the day Singapore charged the cloud company Megaspeed over an alleged conspiracy to move servers with Nvidia chips, which the company denies. Chris says companies from everywhere come to Singapore because they trust its rules, and that it is walking an increasingly thin line as US and Chinese rules on technology tighten, though a careful balance can be found. He argues that the US may be fighting a battle that doesn't necessarily exist from Asia's perspective: China is opening up, and doing business there is easier than when he first arrived more than 20 years ago. On the US chip export bill, which President Trump is letting become law without his signature, he expects China to respond in a measured way, with more export controls and perhaps fewer purchases of US farm products."
+  },
   {
    "id": "m-86d70253",
    "date": "2026-12",
