@@ -73,12 +73,23 @@ main#top{padding:0}
 .art[lang^=zh] h1,.art .body.zhb h2{font-family:var(--zh);font-weight:700;letter-spacing:0}
 .art[lang^=zh] h1{font-size:clamp(27px,4.4vw,38px);line-height:1.32}
 .art .body.zhb,.art .short p.zhb{font-family:var(--zh);line-height:1.85}.art .body.zhb{font-size:17.5px}.art .body.zhb h2{font-size:21px}
-.art .orig{border-top:1px solid var(--hair);padding-top:18px;margin:30px 0 0;font-size:16px;color:var(--muted)}
-.art .orig p{margin:0 0 6px}
-.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
-.pn a{display:block;background:var(--surface);border:1px solid var(--hair);padding:14px 16px;text-decoration:none;color:var(--ink);font:600 15.5px/1.4 var(--display)}
-.pn a:hover{border-color:var(--red)}.pn small{display:block;font-weight:500;font-size:13px;color:var(--red);margin-bottom:3px}
-@media (max-width:600px){.art{padding-top:22px}.pn{grid-template-columns:1fr}.art .body{font-size:18px}.art .dek{font-size:18px}}
+.bk{display:grid;grid-template-columns:104px minmax(0,1fr);gap:22px;align-items:center;background:#1c1a18;color:#fff;padding:20px 24px;margin:36px 0 0}
+.bk img{width:104px;height:auto;display:block}
+.bk small{display:block;font:600 13.5px var(--display);color:#f0b9b4;margin-bottom:3px}
+.bk h2{font:700 23px/1.25 var(--display);color:#fff;margin:0 0 6px}
+.bk p{font-size:16.5px;line-height:1.5;margin:0 0 13px;color:#ece8e2}
+.bk a{display:inline-block;background:var(--red);color:#fff;font:600 15px var(--display);padding:10px 16px;text-decoration:none}
+.bk a:hover{background:#fff;color:#1c1a18}
+.nx{margin:34px 0 0}
+.nx h2{font:700 23px/1.25 var(--display);margin:0 0 8px}
+.nx ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--hair)}
+.nx li{border-bottom:1px solid var(--hair);margin:0}
+.nx a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:12px 0;text-decoration:none;color:var(--ink);font:600 17px/1.4 var(--display)}
+.nx a:hover{color:var(--red)}
+.nx time{font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}
+.alsoon{font-size:16px;color:var(--muted);margin:20px 0 0}
+.art[lang^=zh] .bk h2,.art[lang^=zh] .bk p,.art[lang^=zh] .nx h2,.art[lang^=zh] .nx a{font-family:var(--zh)}
+@media (max-width:600px){.art{padding-top:22px}.bk{grid-template-columns:76px minmax(0,1fr);gap:16px;padding:18px 16px;align-items:start}.bk img{width:76px}.nx a{grid-template-columns:1fr;gap:2px}.art .body{font-size:18px}.art .dek{font-size:18px}}
 </style>"""
 
 
@@ -123,7 +134,31 @@ def shell(lang, title, desc, url, alt=None):
     return head, top, foot + '\n<script defer src="/a.js"></script>\n' + tail
 
 
-def page(it, prev, nxt):
+def no_book_signoff(h):
+    """The newsletter's closing book blurb is left out of the text: every page ends with the same book panel instead (Chris, 30 Dec 2026)."""
+    return re.sub(r"\s*<(p|h2)>(?:<[^>]+>)*(?:About my book,? Trust|On trust)(?:</[^>]+>)*</\1>\s*<p>(?:(?!</p>).)*</p>\s*$", "", h, flags=re.S | re.I)
+
+
+def ending(it, more, zh):
+    """What follows the text, in three clearly separate parts: the book, what to read next, where else he posts."""
+    from build import d_en, d_zh
+    if zh:
+        book = ("book-trust.webp", 400, 605, "我的书", "《信任》", "无论在中国还是其他地方，做全球生意最重要的就是学会建立信任。这本书讲企业如何在不同市场赢得客户、合作伙伴、媒体和政府的信任。", "/zh/books/", "了解并购买")
+        also_on = '<p class="alsoon">我也在微信公众号“美讯彭家荣”上发文章。</p>'
+    else:
+        book = ("trust-en-cover.webp", 800, 1200, "My book", "Trust", "If you do business globally, in China or anywhere else, trust is the most important thing you can learn to build. This book shows how companies earn it with customers, partners, media and governments.", "/books/", "Get the book")
+        also_on = '<p class="alsoon">I also post on <a href="https://insightsfromchina.substack.com/subscribe" target="_blank" rel="noopener">Substack</a> and <a href="https://www.linkedin.com/newsletters/insights-from-china-7523031887427301376/" target="_blank" rel="noopener">LinkedIn</a>.</p>'
+    f, iw, ih, label, name, text, href, btn = book
+    h = ('<aside class="bk"><img src="/img/' + f + '" width="' + str(iw) + '" height="' + str(ih) + '" alt="' + name + '" loading="lazy"><div><small>' + label + "</small><h2>" + name
+         + "</h2><p>" + text + '</p><a href="' + href + '">' + btn + "</a></div></aside>")
+    h += '<nav class="nx" aria-labelledby="nx"><h2 id="nx">' + ("继续阅读" if zh else "Read next") + "</h2><ul>"
+    for x in more:
+        d = x["w"][0]
+        h += '<li><a href="' + x["path"] + '"><span>' + esc(x["title"]) + '</span><time datetime="' + d + '">' + (d_zh(d) if zh else d_en(d)) + "</time></a></li>"
+    return h + "</ul></nav>" + also_on
+
+
+def page(it, more):
     w, lang = it["w"], it["lang"]
     zh = lang == "zh"
     from build import d_en, d_zh
@@ -135,18 +170,11 @@ def page(it, prev, nxt):
     date = '<time datetime="' + w[0] + '">' + (d_zh(w[0]) if zh else d_en(w[0])) + "</time>"
     first = ""  # where else it is posted goes at the foot of the page only (Chris, 30 Dec 2026)
     meta = byline + " · " + date + (" · " + first if first else "")
-    links = ['<a href="' + esc(u) + '" target="_blank" rel="noopener">' + also(n, k, lang) + " ↗</a>" for k, (u, n) in enumerate(elsewhere(w))]
     back = ('<a class="back" href="/zh/#writing">← 全部文章</a>' if zh else '<a class="back" href="/#writing">← My Writing</a>')
     short = ""
     if w[5] and not is_post(w):
         s_zh = bool(re.search(r"[\u4e00-\u9fff]", w[5][:40]))
         short = '<div class="short"><b>' + ("英文摘要" if zh and not s_zh else ("摘要" if zh else "Short summary")) + "</b><p" + (' class="zhb"' if s_zh else (' lang="en"' if zh else "")) + ">" + esc(w[5]) + "</p></div>"
-    pn = '<nav class="pn" aria-label="' + ("更多文章" if zh else "More articles") + '">'
-    for x, l in ((prev, "上一篇（较新）" if zh else "Newer"), (nxt, "下一篇（较早）" if zh else "Older")):
-        if x:
-            pn += '<a href="' + x["path"] + '"><small>' + l + "</small>" + esc(x["title"]) + "</a>"
-    pn += "</nav>"
-    sub = ('<p>微信公众号：美讯彭家荣</p>' if zh else '<p>I write every week. <a href="https://insightsfromchina.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a> or <a href="https://www.linkedin.com/newsletters/insights-from-china-7523031887427301376/" target="_blank" rel="noopener">on LinkedIn</a>.</p>')
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "@id": url + "#article", "url": url, "mainEntityOfPage": url, "headline": it["title"][:110], "description": it["desc"],
          "datePublished": w[0], "inLanguage": "zh-CN" if zh else "en", "isAccessibleForFree": True,
@@ -156,14 +184,14 @@ def page(it, prev, nxt):
                                                         {"@type": "ListItem", "position": 2, "name": it["title"], "item": url}]}]}
     if zh and len(w) > 6 and w[6]:
         ld["@graph"][0]["alternativeHeadline"] = w[6]
-    if links:
+    if elsewhere(w):
         ld["@graph"][0]["sameAs"] = [u for u, _ in elsewhere(w)]
     dek = it["dek"]
     return (head + CSS + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script></head>\n" + top
             + '<main id="top"><article class="art" lang="' + ("zh-CN" if zh else "en") + '">' + back + "<h1>" + esc(it["title"]) + "</h1>"
             + ('<p class="dek"' + (' lang="en"' if zh and not re.search(r"[\u4e00-\u9fff]", dek) else "") + ">" + esc(dek) + "</p>" if dek else "")
-            + '<p class="meta">' + meta + "</p>" + short + '<div class="body' + (" zhb" if zh else "") + '">' + it["body"] + "</div>"
-            + '<div class="orig">' + ("<p>" + " ".join(links) + "</p>" if links else "") + sub + "</div>" + pn + "</article></main>\n\n" + foot + "\n</body>\n</html>\n")
+            + '<p class="meta">' + meta + "</p>" + short + '<div class="body' + (" zhb" if zh else "") + '">' + no_book_signoff(it["body"]) + "</div>"
+            + ending(it, more, zh) + "</article></main>\n\n" + foot + "\n</body>\n</html>\n")
 
 
 def items():
@@ -234,7 +262,7 @@ def build():
         L = [it for it in its if it["lang"] == lang]
         for i, it in enumerate(L):
             os.makedirs(it["path"].strip("/"), exist_ok=True)
-            open(it["path"].strip("/") + "/index.html", "w", encoding="utf-8").write(page(it, L[i - 1] if i else None, L[i + 1] if i + 1 < len(L) else None))
+            open(it["path"].strip("/") + "/index.html", "w", encoding="utf-8").write(page(it, [L[(i + k) % len(L)] for k in (1, 2, 3)]))
     sitemap(its)
     llms()
     print("article pages:", len(its))
