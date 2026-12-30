@@ -2,7 +2,7 @@
  "updated": "2026-12-31",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 92,
+ "count": 97,
  "writing": [
   {
    "id": "w-ee01bce6",
@@ -265,6 +265,26 @@
    "summary": "More than half of the 1,900 exhibitors at IFA 2026 in Berlin were Chinese, and Europe is now the main battleground for Chinese consumer tech. I look at what the leaders are doing: TCL and Hisense selling whole smart homes, Midea building localisation into engineering with its PortaSplit, and Chinese firms owning robot lawnmowers. The task now is turning European openness into lasting trust."
   },
   {
+   "id": "w-50e6a21f",
+   "date": "2026-09-14",
+   "platform": "WeChat",
+   "title": "中国速度遇上欧洲节奏：客户不回邮件怎么办？",
+   "title_en": "Wait two weeks, then try WhatsApp",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjUzMjQ2OA==&mid=2247487377&idx=1&sn=4d9e354e1fe1ae8f7704cfdecfb9030c",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/china-speed-meets-european-pace-what-to-do-when-clients-dont-reply/",
+   "summary": "I told European companies in English to answer their emails. This piece is my advice to Chinese companies waiting for a reply. If a first email gets no answer, the best fix is to meet people before you write, which is why trade shows and events help. If a conversation stalls, wait two weeks before following up, then try a WhatsApp message a week later. Better not to call. If someone introduced you, ask that person to check in for you."
+  },
+  {
+   "id": "w-83a1eaa0",
+   "date": "2026-09-07",
+   "platform": "WeChat",
+   "title": "IFA 2026——美国被彻底遗忘和抛弃的火爆盛会",
+   "title_en": "Almost no trace of America in Berlin this year",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjUzMjQ2OA==&mid=2247487371&idx=1&sn=1082e2e34b1b8567ac601a772f1a0d82",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/ifa-2026-a-packed-show-where-america-was-forgotten/",
+   "summary": "I walked through IFA 2026 in Berlin and found almost no trace of America, and hardly anyone was talking about it. The halls were packed, with new AI wearables, smart glasses and home robots mostly from China, Japan and other Asian countries. The word I heard most was trust: Europe has mature rules and a reliable business environment, and Asian companies bring speed and scale. Selling goods is only the start. Chinese companies need teams and R&D in Europe, and more European companies should go and see China for themselves."
+  },
+  {
    "id": "w-30560780",
    "date": "2026-08-31",
    "platform": "Substack",
@@ -395,6 +415,16 @@
    "summary": "A German company's staff sent auto replies saying they would have no email access for up to four weeks. I argue that China's competitive edge starts with simple responsiveness, and that subsidies explain less than people think. My fix for Western firms: acknowledge messages the same day with a concrete deadline, drop \"no access\" auto replies, and measure response time. Rest and responsiveness can coexist."
   },
   {
+   "id": "w-e3dd654e",
+   "date": "2026-06-11",
+   "platform": "WeChat",
+   "title": "“危机公关”拼的到底是什么？",
+   "title_en": "Prevention, and knowing who to call",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjUzMjQ2OA==&mid=2247487176&idx=1&sn=f1f1aebbcfa301d8449e9df3d1f91b67",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/what-does-crisis-pr-really-come-down-to/",
+   "summary": "A crisis usually starts when a respected outlet or creator picks up a product or compliance flaw and it spreads online. Two things decide how it ends. The first is preparation: set aside budget, write the plan and know which values you will protect before anything goes wrong. The second is having the right outside people to call straight away. Deleting posts never works overseas and works less and less in China. The best crisis PR is prevention, so make friends with the media early."
+  },
+  {
    "id": "w-8b99e115",
    "date": "2026-06-08",
    "platform": "Substack",
@@ -455,6 +485,16 @@
    "summary": "I argue that rules are the precondition for liberty. Western prosperity rested on durable legal systems from Roman law to English common law, which let people plan and invest with confidence. Since the 1960s, Western culture has come to treat discipline and norms as oppression. Singapore's order and China's poverty reduction suggest that structure enables freedom, and that China may be freer in practical terms."
   },
   {
+   "id": "w-dd27ba45",
+   "date": "2026-04-22",
+   "platform": "WeChat",
+   "title": "谈“AI”出海：海外市场更需要的是安全感",
+   "title_en": "Talk less about disruption and more about care",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjUzMjQ2OA==&mid=2247487140&idx=1&sn=6c2e9f0296863624e69030195a58b898",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/taking-ai-overseas-what-foreign-markets-want-is-reassurance/",
+   "summary": "Chinese AI companies like to say their product is disruptive. In Europe and America that often scares people, because many see AI as a threat to their jobs and privacy. My advice is to talk less about disruption and more about how the product makes everyday life better for local people. Say that AI gives you more time with your family, and leave out how clever it is. Protecting the local environment, supporting local jobs and respecting the community still work best."
+  },
+  {
    "id": "w-c4fd048e",
    "date": "2026-04-20",
    "platform": "Substack",
@@ -501,7 +541,7 @@
    "title": "AI Agent的“最后一公里”，是人",
    "title_en": "Agents still need a human to take responsibility",
    "url": "",
-   "full_text_url": "",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/the-last-mile-of-ai-agents-is-people/",
    "summary": "AI agents add enormous capability, but delivering value still needs a human at the last mile. Someone has to approve, verify and take responsibility, especially in medicine, finance and law. In relationship-driven work like connecting companies with overseas resources, needs are fuzzy and contextual, and final judgment stays human."
   },
   {
@@ -521,7 +561,7 @@
    "title": "你可能正在用AI批量得罪客户",
    "title_en": "Automated outreach is damaging B2B relationships",
    "url": "",
-   "full_text_url": "",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/you-may-be-offending-clients-in-bulk-with-ai/",
    "summary": "Inboxes are filling with near-identical, AI-agent-written outreach emails, and they make a terrible first impression. In B2B, and especially overseas, reputation matters more than reach: an obviously automated email signals you won't invest time in the relationship. Use AI agents for internal tasks and ad analytics, not for building trust with partners."
   },
   {
@@ -643,6 +683,16 @@
    "url": "https://insightsfromchina.substack.com/p/canada-and-china-star-crossd-lovers",
    "full_text_url": "https://chrisjpereira.com/writing/canada-and-china-star-crossd-lovers/",
    "summary": "I argue that Canada, sheltered for a century by geography and a friendly neighbour, never developed the diplomatic skill that great power politics demands. Its pivot toward China is naive given its limited leverage with Beijing and its deep dependence on Washington, and a weakened foreign service makes matters harder. Canada should pursue a middle path and economic reform, with the long term aim of becoming a major power."
+  },
+  {
+   "id": "w-a486a3e8",
+   "date": "2026-01-21",
+   "platform": "WeChat",
+   "title": "CES 2026观察：做好机器人，得先“不伤人”",
+   "title_en": "Physical safety comes before cool demos",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyMjUzMjQ2OA==&mid=2247487016&idx=1&sn=61f7c9c92f8b4ea107f06b8ec896d3a9",
+   "full_text_url": "https://chrisjpereira.com/zh/writing/ces-2026-before-anything-else-a-robot-must-not-hurt-people/",
+   "summary": "At CES 2026 the questions about Chinese robots were mostly about physical safety, where a few years ago they were about data. I saw robots dance or walk past their barriers and nearly hit people, and one robot’s arm fell off and touched an elderly person in a wheelchair. Nobody was hurt. Safety measures are still weak, and one real accident could shut a brand out of the market for good, so I urge robot companies to fix this before it happens."
   },
   {
    "id": "w-d39e7d4b",
