@@ -1,0 +1,237 @@
+"""Full text of Chris's own articles, readable on this site: /writing/<slug>/ (English) and /zh/writing/<slug>/ (Chinese).
+
+Asked for by Chris, 30 Dec 2026: the site is a media and insights source first, so everything he writes on LinkedIn,
+Substack or WeChat should be readable here in full, with the short summary kept and the site still simple.
+Text lives in data/fulltext.json, keyed by the same id as the list entry (w-xxxxxxxx). Text only: many pictures in the
+originals are agency or newspaper photos, so they are not copied here. Pieces posted straight on the site (type "post"
+in data/writing.json) get a page too. An entry with no full text keeps its summary and its link out.
+The page shell (styles, header, footer, phone menu) comes from the built homepage, like ideas.py. Runs at the end of build.py.
+"""
+import html
+import json
+import os
+import re
+import shutil
+
+SITE = "https://chrisjpereira.com"
+PERSON = SITE + "/#person"
+CHRIS = "Chris Pereira 彭家荣"
+FULL = json.load(open("data/fulltext.json", encoding="utf-8"))
+FIRST = {"LinkedIn": "LinkedIn", "Substack": "Substack", "WeChat": "WeChat 美讯彭家荣", "Qizan": "WeChat 美讯彭家荣"}
+
+
+def esc(s):
+    return html.escape(s or "", quote=True)
+
+
+def slugify(t):
+    return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "").replace("’", "")).strip("-")[:70].strip("-")
+
+
+def is_post(w):
+    return len(w) > 7 and w[7] == "post"
+
+
+def path_for(w, wid, lang="en"):
+    """Page address for a list entry, or "" when there is no full text for it."""
+    if is_post(w):
+        return ("/zh" if lang == "zh" and w[9] else "") + "/writing/" + slugify(w[2]) + "/"
+    f = FULL.get(wid)
+    return (("/zh" if f["lang"] == "zh" else "") + "/writing/" + f["slug"] + "/") if f else ""
+
+
+def elsewhere(w):
+    """Where else the piece is published: [(url, name)]."""
+    us = ([w[4]] if w[4] else []) + ([w[7]] if len(w) > 7 and str(w[7]).startswith("http") else [])
+    return [(u, "Substack" if "substack.com" in u else ("LinkedIn" if "linkedin.com" in u else ("WeChat" if "weixin" in u else "Qizan 奇赞"))) for u in us]
+
+
+CSS = """<style>
+main#top{padding:0}
+.art{max-width:720px;margin:0 auto;padding:34px max(20px,env(safe-area-inset-right,0px)) 46px max(20px,env(safe-area-inset-left,0px))}
+.art .back{font:600 14.5px var(--display);text-decoration:none}
+.art h1{font-size:clamp(31px,5vw,46px);line-height:1.13;margin:16px 0 10px;overflow-wrap:break-word}
+.art .dek{font-size:20px;line-height:1.45;color:var(--muted);margin:0 0 14px}
+.art .meta{font:500 14.5px/1.5 var(--display);color:var(--muted);margin:0 0 22px}
+.art .short{background:var(--surface);border:1px solid var(--hair);border-left:3px solid var(--red);padding:15px 20px;margin:0 0 28px}
+.art .short b{display:block;font:600 14px var(--display);color:var(--red);margin-bottom:4px}
+.art .short p{margin:0;font-size:17px;line-height:1.55}
+.art .body{font-size:19px;line-height:1.68;overflow-wrap:break-word}
+.art .body p{margin:0 0 1.05em}
+.art .body h2{font-size:25px;line-height:1.28;margin:1.5em 0 .55em}
+.art .body blockquote{margin:0 0 1.1em;padding-left:18px;border-left:3px solid var(--hair)}
+.art .body ul,.art .body ol{margin:0 0 1.05em;padding-left:1.3em}
+.art .body li{margin-bottom:.45em}
+.art .body figure{margin:0 0 1.2em}.art .body figure img{width:100%;height:auto}.art .body figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+.art[lang^=zh] h1,.art .body.zhb h2{font-family:var(--zh);font-weight:700;letter-spacing:0}
+.art[lang^=zh] h1{font-size:clamp(27px,4.4vw,38px);line-height:1.32}
+.art .body.zhb,.art .short p.zhb{font-family:var(--zh);line-height:1.85}.art .body.zhb{font-size:17.5px}.art .body.zhb h2{font-size:21px}
+.art .orig{border-top:1px solid var(--hair);padding-top:18px;margin:30px 0 0;font-size:16px;color:var(--muted)}
+.art .orig p{margin:0 0 6px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.pn a{display:block;background:var(--surface);border:1px solid var(--hair);padding:14px 16px;text-decoration:none;color:var(--ink);font:600 15.5px/1.4 var(--display)}
+.pn a:hover{border-color:var(--red)}.pn small{display:block;font-weight:500;font-size:13px;color:var(--red);margin-bottom:3px}
+@media (max-width:600px){.art{padding-top:22px}.pn{grid-template-columns:1fr}.art .body{font-size:18px}.art .dek{font-size:18px}}
+</style>"""
+
+
+def body_html(blocks):
+    out = []
+    for kind, c in blocks:
+        if kind == "p":
+            out.append("<p>" + c + "</p>")
+        elif kind == "h":
+            out.append("<h2>" + c + "</h2>")
+        elif kind == "quote":
+            out.append("<blockquote>" + "".join("<p>" + x + "</p>" for x in c) + "</blockquote>")
+        elif kind in ("ul", "ol"):
+            out.append("<" + kind + ">" + "".join("<li>" + x + "</li>" for x in c) + "</" + kind + ">")
+    h = "\n".join(out)
+    return re.sub(r'<a href="(https?://(?!(?:www\.)?chrisjpereira\.com)[^"]+)">', r'<a href="\1" target="_blank" rel="noopener">', h)
+
+
+def shell(lang, title, desc, url, alt=None):
+    """(head, header, footer + phone menu) for a page in this language, taken from the built homepage."""
+    home = open("zh/index.html" if lang == "zh" else "index.html", encoding="utf-8").read()
+    base = "/zh/" if lang == "zh" else "/"
+    head = home[:home.index("</head>")]
+    head = re.sub(r"<title>.*?</title>", lambda _: "<title>" + esc(title) + "</title>", head, count=1, flags=re.S)
+    for pat, val in ((r'(<meta name="description" content=")[^"]*(")', desc), (r'(<link rel="canonical" href=")[^"]*(")', url),
+                     (r'(<meta property="og:url" content=")[^"]*(")', url), (r'(<meta property="og:title" content=")[^"]*(")', title),
+                     (r'(<meta property="og:description" content=")[^"]*(")', desc), (r'(<meta property="og:type" content=")[^"]*(")', "article"),
+                     (r'(<meta name="twitter:title" content=")[^"]*(")', title), (r'(<meta name="twitter:description" content=")[^"]*(")', desc)):
+        head = re.sub(pat, lambda m: m.group(1) + esc(val) + m.group(2), head, count=1)
+    head = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n?', "", head)
+    head = re.sub(r'<script type="application/ld\+json"[^>]*>.*?</script>\n?', "", head, flags=re.S)
+    if alt:
+        head += "".join('<link rel="alternate" hreflang="' + l + '" href="' + SITE + p + '">\n' for l, p in alt)
+    top = home[home.index("<body>"):home.index("<main")].replace('href="#', 'href="' + base + "#")
+    if alt:
+        other = dict(alt).get("en" if lang == "zh" else "zh-CN")
+        if other:
+            top = re.sub(r'class="langsw" href="[^"]*"', 'class="langsw" href="' + other + '"', top)
+    foot = home[home.index("<footer"):home.index("</footer>") + len("</footer>")].replace('href="#', 'href="' + base + "#")
+    a, b = "<!--mobile-->", "<!--/mobile-->"
+    tail = home[home.index(a):home.index(b) + len(b)].replace("c.href='#contact'", "c.href='" + base + "#contact'")
+    return head, top, foot + '\n<script defer src="/a.js"></script>\n' + tail
+
+
+def page(it, prev, nxt):
+    w, lang = it["w"], it["lang"]
+    zh = lang == "zh"
+    from build import d_en, d_zh
+    url = SITE + it["path"]
+    head, top, foot = shell(lang, it["title"] + " | " + ("彭家荣" if zh else "Chris Pereira"), it["desc"], url, it.get("alt"))
+    by = it["by"]
+    names = [n.replace(CHRIS, "彭家荣" if zh else "Chris Pereira") for n in by]
+    byline = ("" if zh else "By ") + ("、".join(names) if zh else (", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]))
+    date = '<time datetime="' + w[0] + '">' + (d_zh(w[0]) if zh else d_en(w[0])) + "</time>"
+    first = "" if is_post(w) else (("首发于" + {"WeChat": "微信公众号“美讯彭家荣”", "Qizan": "微信公众号“美讯彭家荣”"}.get(w[1], w[1])) if zh else "First published on " + FIRST.get(w[1], w[1]))
+    meta = byline + " · " + date + (" · " + first if first else "")
+    links = ['<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (("在 " + n + " 阅读原文") if zh else "Read it on " + n) + " ↗</a>" for u, n in elsewhere(w)]
+    back = ('<a class="back" href="/zh/#writing">← 全部文章</a>' if zh else '<a class="back" href="/#writing">← My Writing</a>')
+    short = ""
+    if w[5] and not is_post(w):
+        s_zh = bool(re.search(r"[\u4e00-\u9fff]", w[5][:40]))
+        short = '<div class="short"><b>' + ("英文摘要" if zh and not s_zh else ("摘要" if zh else "Short summary")) + "</b><p" + (' class="zhb"' if s_zh else (' lang="en"' if zh else "")) + ">" + esc(w[5]) + "</p></div>"
+    pn = '<nav class="pn" aria-label="' + ("更多文章" if zh else "More articles") + '">'
+    for x, l in ((prev, "上一篇（较新）" if zh else "Newer"), (nxt, "下一篇（较早）" if zh else "Older")):
+        if x:
+            pn += '<a href="' + x["path"] + '"><small>' + l + "</small>" + esc(x["title"]) + "</a>"
+    pn += "</nav>"
+    sub = ('<p>微信公众号：美讯彭家荣</p>' if zh else '<p>I write every week. <a href="https://insightsfromchina.substack.com/subscribe" target="_blank" rel="noopener">Subscribe free on Substack</a> or <a href="https://www.linkedin.com/newsletters/insights-from-china-7523031887427301376/" target="_blank" rel="noopener">on LinkedIn</a>.</p>')
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "Article", "@id": url + "#article", "url": url, "mainEntityOfPage": url, "headline": it["title"][:110], "description": it["desc"],
+         "datePublished": w[0], "inLanguage": "zh-CN" if zh else "en", "isAccessibleForFree": True,
+         "author": [({"@id": PERSON, "@type": "Person", "name": "Chris Pereira", "alternateName": "彭家荣", "url": SITE + "/"} if n == CHRIS else {"@type": "Person", "name": n}) for n in by],
+         "publisher": {"@id": PERSON}, "image": SITE + "/img/hero-stage.jpg"},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "彭家荣" if zh else "Chris Pereira", "item": SITE + ("/zh/" if zh else "/")},
+                                                        {"@type": "ListItem", "position": 2, "name": it["title"], "item": url}]}]}
+    if zh and len(w) > 6 and w[6]:
+        ld["@graph"][0]["alternativeHeadline"] = w[6]
+    if links:
+        ld["@graph"][0]["sameAs"] = [u for u, _ in elsewhere(w)]
+    dek = it["dek"]
+    return (head + CSS + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script></head>\n" + top
+            + '<main id="top"><article class="art" lang="' + ("zh-CN" if zh else "en") + '">' + back + "<h1>" + esc(it["title"]) + "</h1>"
+            + ('<p class="dek"' + (' lang="en"' if zh and not re.search(r"[\u4e00-\u9fff]", dek) else "") + ">" + esc(dek) + "</p>" if dek else "")
+            + '<p class="meta">' + meta + "</p>" + short + '<div class="body' + (" zhb" if zh else "") + '">' + it["body"] + "</div>"
+            + '<div class="orig">' + ("<p>" + " · ".join(links) + "</p>" if links else "") + sub + "</div>" + pn + "</article></main>\n\n" + foot + "\n</body>\n</html>\n")
+
+
+def items():
+    from build import writing_id, md_p
+    W = json.load(open("data/writing.json", encoding="utf-8"))
+    out = []
+    for w in W:
+        wid = writing_id(w)
+        if is_post(w):
+            alt = [("en", path_for(w, wid)), ("zh-CN", path_for(w, wid, "zh"))] if w[9] else None
+            for lang in ("en", "zh") if w[9] else ("en",):
+                zh = lang == "zh"
+                b = md_p(w[9] if zh else w[8])
+                if len(w) > 12 and w[12]:
+                    cap = w[15] if zh and len(w) > 15 and w[15] else (w[14] if len(w) > 14 else "")
+                    k = b.find("</p>") + 4
+                    b = b[:k] + '<figure><img src="/' + esc(w[12]) + '" alt="' + esc(w[13]) + '" loading="lazy">' + ("<figcaption>" + esc(cap) + "</figcaption>" if cap else "") + "</figure>" + b[k:]
+                dek = w[11] if zh and len(w) > 11 and w[11] else w[3]
+                out.append(dict(w=w, id=wid, lang=lang, path=path_for(w, wid, lang), title=w[10] if zh and w[10] else w[2], dek=dek,
+                                desc=dek[:300], body=b, by=[CHRIS], alt=alt))
+            continue
+        f = FULL.get(wid)
+        if not f:
+            continue
+        by = f["by"] or [CHRIS]
+        if f["blocks"] and "guest post by Oliver Pearce" in str(f["blocks"][0][1]):
+            by = ["Oliver Pearce"]
+        dek = (w[6] if len(w) > 6 and f["lang"] == "zh" else "") or w[3]
+        out.append(dict(w=w, id=wid, lang=f["lang"], path=path_for(w, wid), title=w[2], dek=dek,
+                        desc=(w[5] or w[3])[:300].rsplit(" ", 1)[0] if len(w[5] or w[3]) > 300 else (w[5] or w[3]), body=body_html(f["blocks"]), by=by))
+    return out
+
+
+def sitemap(its):
+    s = open("sitemap.xml", encoding="utf-8").read()
+    s = re.sub(r"\n?<!--articles-->.*?<!--/articles-->\n?", "", s, flags=re.S)
+    rows = "".join("<url><loc>" + SITE + it["path"] + "</loc><lastmod>" + it["w"][0] + "</lastmod></url>\n" for it in its)
+    s = s.replace("</urlset>", "\n<!--articles-->\n" + rows + "<!--/articles-->\n</urlset>")
+    newest = its[0]["w"][0]
+    for u in ("/", "/zh/"):  # the homepages change whenever something is added
+        s = re.sub("(<loc>" + re.escape(SITE + u) + r"</loc><lastmod>)[^<]*", lambda m: m.group(1) + newest, s)
+    open("sitemap.xml", "w", encoding="utf-8").write(s)
+
+
+def llms():
+    """The Writing list in llms.txt, rebuilt from the data so AI tools are sent to the full text on this site."""
+    from build import writing_id
+    s = open("llms.txt", encoding="utf-8").read()
+    rows = []
+    for w in json.load(open("data/writing.json", encoding="utf-8")):
+        p = path_for(w, writing_id(w))
+        u = SITE + p if p else w[4]
+        rows.append("- " + w[0] + " · " + w[1] + " · " + ("[" + w[2] + "](" + u + ")" if u else w[2]) + (" (" + w[6] + ")" if len(w) > 6 and w[6] else ""))
+    i = s.index("## Writing\n")
+    j = s.index("\n## ", i + 5)
+    s = s[:i] + "## Writing\n\nFull articles, free to read on this site:\n\n" + "\n".join(rows) + "\n" + s[j:]
+    open("llms.txt", "w", encoding="utf-8").write(s)
+
+
+def build():
+    its = items()
+    assert len({it["path"] for it in its}) == len(its), "two articles share one address"
+    for root in ("writing", "zh/writing"):  # remove pages whose article is gone; index.html stays
+        for d in os.listdir(root) if os.path.isdir(root) else []:
+            if os.path.isdir(root + "/" + d) and "/" + root + "/" + d + "/" not in {it["path"] for it in its}:
+                shutil.rmtree(root + "/" + d)
+    for lang in ("en", "zh"):
+        L = [it for it in its if it["lang"] == lang]
+        for i, it in enumerate(L):
+            os.makedirs(it["path"].strip("/"), exist_ok=True)
+            open(it["path"].strip("/") + "/index.html", "w", encoding="utf-8").write(page(it, L[i - 1] if i else None, L[i + 1] if i + 1 < len(L) else None))
+    sitemap(its)
+    llms()
+    print("article pages:", len(its))
+
+
+if __name__ == "__main__":
+    build()

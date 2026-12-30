@@ -11,6 +11,7 @@ Writes, from data/*.json:
   llms-full.txt       one plain-text file with the profile, every quote and the coverage list
 Run from build.py (python3 build.py), or on its own: python3 agents.py
 """
+import articles
 import hashlib
 import json
 import os
@@ -180,7 +181,7 @@ def writing_out():
     for w in W:
         out.append({"id": "w-" + hashlib.sha1((w[4] or (w[1] + w[2])).encode("utf-8")).hexdigest()[:8],
                     "date": w[0], "platform": w[1], "title": w[2], "title_en": w[3] if len(w) > 3 else "",
-                    "url": w[4] if len(w) > 4 else "", "summary": (w[5] if len(w) > 5 else "")[:900]})
+                    "url": w[4] if len(w) > 4 else "", "full_text_url": (SITE + articles.path_for(w, "w-" + hashlib.sha1((w[4] or (w[1] + w[2])).encode("utf-8")).hexdigest()[:8])) if articles.path_for(w, "w-" + hashlib.sha1((w[4] or (w[1] + w[2])).encode("utf-8")).hexdigest()[:8]) else "", "summary": (w[5] if len(w) > 5 else "")[:900]})
     return out
 
 
@@ -302,6 +303,8 @@ def llms_full(quotes, coverage, writing):
     L += ["", "## Writing", ""]
     for w in writing:
         L.append("- " + w["date"] + " · " + w["platform"] + " · " + w["title"] + (" (" + w["title_en"] + ")" if w["title_en"] and w["title_en"] != w["title"] else "") + (" · " + w["url"] if w["url"] else ""))
+        if w["full_text_url"]:
+            L.append("  - Full text: " + w["full_text_url"])
         if w["summary"]:
             L.append("  - " + w["summary"])
     return "\n".join(L) + "\n"

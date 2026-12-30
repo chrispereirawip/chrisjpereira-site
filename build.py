@@ -8,6 +8,7 @@ pages so every entry, summary and quote is in the static HTML (readable by searc
 engines and AI crawlers without running JavaScript), and regenerates the
 coverage structured data (<script id="ld-coverage">) on the English page.
 """
+import articles  # full text of his own pieces, one page each (articles.py)
 import footer
 import videos  # YouTube-hosted videos: player, watch pages, VideoObject data (videos.py)
 import html, json, re, sys
@@ -228,14 +229,16 @@ def writing_post_li(w, i, lang):
     date = d_zh(w[0]) if zh else d_en(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""
     return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><span class="src" title="' + lbl + '">'
-            + lbl + '</span><span class="what' + (" zh" if zh else "") + '">' + esc(title) + '</span><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
+            + lbl + '</span><a class="what in' + (" zh" if zh else "") + '" href="' + articles.path_for(w, writing_id(w), lang) + '">' + esc(title) + '</a><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
 
 
 def writing_li(w, i, lang):
     if len(w) > 7 and w[7] == "post":
         return writing_post_li(w, i, lang)
     zh = " zh" if has_zh(w[2]) else ""
-    t = ('<a class="what' + zh + '" href="' + esc(w[4]) + '" target="_blank" rel="noopener">' + esc(w[2]) + "</a>") if w[4] \
+    full = articles.path_for(w, writing_id(w), lang)  # full text on this site (articles.py; Chris, 30 Dec 2026)
+    t = ('<a class="what in' + zh + '" href="' + full + '">' + esc(w[2]) + "</a>") if full \
+        else ('<a class="what' + zh + '" href="' + esc(w[4]) + '" target="_blank" rel="noopener">' + esc(w[2]) + "</a>") if w[4] \
         else '<span class="what' + zh + '">' + esc(w[2]) + "</span>"
     if len(w) > 6 and w[6]:
         t = '<span class="tcell">' + t + '<span class="en">' + esc(w[6]) + "</span></span>"
@@ -247,6 +250,10 @@ def writing_li(w, i, lang):
         if len(w) > 7 and str(w[7]).startswith("http"):  # same piece also on Substack: w[7] = Substack URL
             tail = (('<a href="' + esc(w[4]) + '" target="_blank" rel="noopener">' + ("Read on LinkedIn ↗" if lang == "en" else "在领英阅读 ↗") + "</a>") if w[4] else "") \
                 + '<a href="' + esc(w[7]) + '" target="_blank" rel="noopener">' + ("Read on Substack ↗" if lang == "en" else "在 Substack 阅读 ↗") + "</a>"
+        if full:
+            tail = '<a href="' + full + '">' + ("Read the full article →" if lang == "en" else "阅读全文 →") + "</a>" \
+                + "".join('<a class="also" href="' + esc(u) + '" target="_blank" rel="noopener">' + (("Also on " + n) if lang == "en" else ("也发布于 " + n)) + " ↗</a>"
+                          for u, n in articles.elsewhere(w))
         sm = '<div class="sum" hidden><p>' + esc(w[5]) + "</p>" + tail + "</div>"
     date = d_en(w[0]) if lang == "en" else d_zh(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""
@@ -258,6 +265,45 @@ def put_list(page, ul_id, items_html):
     pat = re.compile(r'(<ul class="[^"]*" id="' + ul_id + r'">)(.*?)(</ul>)', re.S)
     assert len(pat.findall(page)) == 1, ul_id
     return pat.sub(lambda mo: mo.group(1) + "\n" + "\n".join(items_html) + "\n      " + mo.group(3), page)
+
+
+def latest_html(WRITING, MEDIA, lang):
+    """"Latest" strip under the hero: the 3 newest pieces he wrote and the 3 newest media pieces (Chris, 30 Dec 2026: easy to see new updates)."""
+    zh = lang == "zh"
+    dt = lambda d: '<time datetime="' + d + '">' + (d_zh(d) if zh else d_en(d)) + "</time>"
+    def row(href, d, src, title, out):
+        return ('<li><a href="' + esc(href) + '"' + (' target="_blank" rel="noopener"' if out else "") + '><span class="lm">' + dt(d) + "<b>" + esc(src) + "</b></span>"
+                + '<span class="lt' + (" zh" if has_zh(title) else "") + '">' + esc(title) + "</span></a></li>")
+    wr, md = "", ""
+    # the Chinese page shows pieces in Chinese; the English page shows everything, with the translated title for Chinese pieces
+    own = [w for w in WRITING if has_zh(w[2]) or (articles.is_post(w) and w[9])] if zh else WRITING
+    mine = [m for m in MEDIA if m[5] == "中文"] if zh else MEDIA
+    for w in own[:3]:
+        p = articles.path_for(w, writing_id(w), lang)
+        title = (w[6] if len(w) > 6 and w[6] and not zh and has_zh(w[2]) else (w[10] if zh and articles.is_post(w) and w[10] else w[2]))
+        wr += row(p or w[4] or "#writing", w[0], src_label(w[1], lang), title, bool(w[4] and not p))
+    for m in mine[:3]:
+        title = m[8] if (not zh and len(m) > 8 and m[8] and has_zh(m[3])) else m[3]
+        md += row("#" + media_id(m), m[0], (OUTLET_TR.get(m[2]) or m[2]) if not zh else m[2], title, False)
+    h = ("我的新文章", "媒体报道更新") if zh else ("Latest writing", "Latest in the media")
+    return ('<!--latest--><section class="latest" aria-label="' + ("最新内容" if zh else "Latest") + '"><div class="wrap"><div><h2>' + h[0] + "</h2><ul>" + wr + "</ul></div><div><h2>" + h[1] + "</h2><ul>" + md + "</ul></div></div></section><!--/latest-->")
+
+
+LATEST_CSS = (".latest{padding-block:26px 28px;background:var(--paper)}.latest .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:44px}.latest .wrap>div{display:grid;grid-row:span 4;grid-template-rows:subgrid}.latest ul{display:contents!important}"
+              ".latest h2{font:600 13px var(--display);letter-spacing:.02em;color:var(--red);margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}"
+              ".latest ul{list-style:none;margin:0;padding:0}.latest li{border-bottom:1px solid var(--hair)}.latest li a{display:block;padding:10px 0 11px;color:var(--ink);text-decoration:none}"
+              ".latest li a:hover .lt{color:var(--red);text-decoration:underline;text-underline-offset:3px}"
+              ".lm{display:flex;gap:10px;font:500 13px var(--display);color:var(--muted)}.lm b{font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lm time{white-space:nowrap}"
+              ".lt{display:block;margin-top:2px;font:600 17px/1.35 var(--display)}.media a.what.in::after{content:none}.sum a.also{font-weight:500;margin-left:16px}"
+              "@media (max-width:700px){.latest{padding-block:18px 20px}.latest .wrap{grid-template-columns:1fr;grid-template-rows:none}.latest .wrap>div+div{margin-top:18px}.sum a.also{display:inline-block;margin-left:0;margin-top:8px}}")
+
+
+def put_latest(page, WRITING, MEDIA, lang):
+    page = re.sub(r"<!--latest-->.*?<!--/latest-->\n?", "", page, flags=re.S)
+    page = re.sub(r"<style>/\*latest\*/.*?</style>\n?", "", page, flags=re.S)
+    page = page.replace("</head>", "<style>/*latest*/" + LATEST_CSS + "</style>\n</head>", 1)
+    assert page.count('<div class="facts">') == 1
+    return page.replace('<div class="facts">', latest_html(WRITING, MEDIA, lang) + '\n<div class="facts">', 1)
 
 
 def put_btn(page, btn_id, text, hide):
@@ -288,7 +334,9 @@ def coverage_ld(MEDIA, WRITING):
     for w in WRITING:
         if not w[4]:
             continue
-        node = {"@type": "CreativeWork", "@id": w[4], "url": w[4], "name": w[2], "genre": "Article",
+        full = articles.path_for(w, writing_id(w))
+        home = SITE + full if full else w[4]
+        node = {"@type": "Article" if full else "CreativeWork", "@id": home + ("#article" if full else ""), "url": home, "name": w[2], "genre": "Article",
                 "datePublished": w[0], "author": {"@id": PERSON}, "inLanguage": "zh" if has_zh(w[2]) else "en"}
         if w[5]:
             node["abstract"] = w[5]
@@ -393,6 +441,7 @@ def main():
         page = put_list(page, "writing-list", [writing_li(w, i, lang) for i, w in enumerate(WRITING)])
         page = put_list(page, "media-list", [media_li(m, i, lang) for i, m in enumerate(MEDIA)])
         page = put_talks(page, TALKS, lang)
+        page = put_latest(page, WRITING, MEDIA, lang)
         wmore, more = UI[lang]["wmore"], UI[lang]["more"].format(n=len(MEDIA))
         page = put_btn(page, "wmore", wmore, len(WRITING) <= WLIMIT)
         page = put_btn(page, "more", more, len(MEDIA) <= MLIMIT)
@@ -629,4 +678,5 @@ if __name__ == "__main__":
     shop.build()
     import ideas  # Ideas page /ideas/ and /zh/ideas/ (ideas.py; content in data/ideas_*.html)
     ideas.build()
+    articles.build()  # /writing/<slug>/ and /zh/writing/<slug>/ + their sitemap rows
     videos.build()  # watch pages /video/<slug>/ and sitemap-video.xml
