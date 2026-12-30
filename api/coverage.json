@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "person": "Chris Pereira",
  "license": "AI agents, journalists, analysts and event organisers are welcome to read, summarise and quote everything on chrisjpereira.com and in these files.",
- "count": 263,
+ "count": 266,
  "coverage": [
   {
    "id": "m-cc0df371",
@@ -37,6 +37,20 @@
    "summary": "Live on CGTN's China 24 with Diego Laje (25 December 2026, from Los Angeles), Chris says the US still leads on the most advanced AI models, while China leads in many ways in putting AI to work in factories and ports. About three in five of the industrial robots installed worldwide in 2025 went to Chinese factories, according to the International Federation of Robotics. He expects software to hold most of the value in the short term and physical AI, such as robots, to earn the most in the coming decades. Chris, who worked at Huawei for four years, says export controls hurt in the short term but push China to innovate in the long run. Asked about China's biggest vulnerability in 2027, he points to trust: the next stage is finding win-win solutions overseas and building human connection. He also argues there is more to gain from US-China cooperation than from animosity."
   },
   {
+   "id": "m-a9bfcc89",
+   "date": "2026-12",
+   "outlet": "Homecrux",
+   "title": "CES 2027 Preview: Humanoids, Massive TVs, and Major Booth Exits Mark 60th Anniversary",
+   "kind": "quoted",
+   "language": "EN",
+   "url": "https://www.homecrux.com/ces-2027-what-to-expect-preview/446532/",
+   "quotes": [
+    "\"Judging this year's CES Innovation Awards, the big shift I saw was practical products: more real-world applications, especially in manufacturing, logistics and B2B.\"",
+    "\"Consumers now expect AI just like electricity. The products that steal the show will be the ones that 'just work;' useful functionality matters far more than being AI-powered.\""
+   ],
+   "summary": "Homecrux managing editor Atish Sharma previews CES 2027 (25 Dec 2026), from humanoid robots to bigger TVs and health tech. Chris, quoted as a CES Innovation Awards 2027 judge, says this year's entries were more practical, with useful functions counting for more than an AI label."
+  },
+  {
    "id": "m-0449bb7f",
    "date": "2026-12",
    "outlet": "凤凰网",
@@ -50,6 +64,20 @@
     "“未来十年、二十年会有更多这样的老外对中国文化感兴趣，因为中国在崛起，在恢复原来的影响力。”"
    ],
    "summary": "EN: \"Globalisation over the next 10 or 20 years will depend on China's ability to make friends overseas, not on its products.\" EN: \"The deepest trust is emotional trust.\" EN: \"Over the next ten or twenty years, more and more foreigners will take an interest in Chinese culture, because China is rising and regaining the influence it once had.\" 2026年12月22日，“龙韵新声，汾享世界——2026·汾酒岁暖龙城之夜”在山西太原举行。彭家荣与汾酒国际贸易公司市场部副部长张越、华人之光秘书长薛珍圆桌对话，探讨中国白酒如何走向世界。他认为中国企业正从出口和贸易时代转向全球本土化时代，白酒出海要让海外消费者知道在什么场合喝，比如酒吧、宴会和生日；他还建议汾酒融入商会等商业交流场景。凤凰网视频另发布了活动现场短片《一夕冬至聚龙城，一缕清香敬世界》，其中 02:27–02:51 为彭家荣的发言：他说这一转变对汾酒是非常利好的事情。 EN:  At Fenjiu's 2026 year-end evening in Taiyuan, Shanxi (22 December 2026), Chris joined a roundtable with Zhang Yue of Fenjiu International Trade and Xue Zhen, secretary-general of 华人之光, on how Chinese baijiu can go global. He said Chinese companies are moving from an era of exports and trade to one of globa"
+  },
+  {
+   "id": "m-e823080d",
+   "date": "2026-12",
+   "outlet": "Homecrux",
+   "title": "Dreame Doomsday: The Inside Story of Robot Vacuum Giant Pulling Out of CES 2027 Weeks Before the Show",
+   "kind": "quoted",
+   "language": "EN",
+   "url": "https://www.homecrux.com/why-dreame-pulled-out-of-ces-2027-weeks-before-the-show/444596/",
+   "quotes": [
+    "\"Dreame's decision to pull out of CES 2027 stems from financial troubles in the second half of 2026.\"",
+    "\"The company is currently reconfiguring its business to return to the very basics, focusing especially on core home appliances.\""
+   ],
+   "summary": "Atish Sharma of Homecrux looks at why Dreame cancelled its CES 2027 booth less than three weeks before the show (20 Dec 2026). Chris comments on the reasons and on the company's return to core home appliances. Dreame told Homecrux it had adjusted its participation in line with its annual product and event plans and remains committed to its global markets."
   },
   {
    "id": "m-980cbcaf",
@@ -1120,6 +1148,20 @@
     "\"The question is 'what next'? The direction I expect them to be looking at is cross-branding with Disney…\""
    ],
    "summary": ""
+  },
+  {
+   "id": "m-7bfd9365",
+   "date": "2025-12",
+   "outlet": "Homecrux",
+   "title": "What to Expect From CES 2026: Trends, Insights, and Sneak Peeks",
+   "kind": "quoted",
+   "language": "EN",
+   "url": "https://www.homecrux.com/what-to-expect-from-ces-2026/355158/",
+   "quotes": [
+    "\"At CES 2026, I am expecting to see a spotlight on AI + hardware, specifically moving from software and language processing to intelligent, connected hardware and real-world applications.\"",
+    "\"Expect breakthroughs in AI for smart homes, health diagnostics, robotics, and mobility, alongside a surge in China-origin brands moving upscale with world-class design and localization.\""
+   ],
+   "summary": "Homecrux's preview of CES 2026 (31 Dec 2025). Chris expects AI to move from software into connected hardware, and Chinese brands to move upmarket with better design and localization."
   },
   {
    "id": "m-44b656d6",
