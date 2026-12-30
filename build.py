@@ -109,13 +109,14 @@ POST_UI = {"en": ("My take", "Read more", "Hide"), "zh": ("我的观点", "阅�
 
 
 def md_p(t):
-    """Own posts: one paragraph per line, [text](url) becomes a link, lines starting "> " become a quote block."""
+    """Own posts: one paragraph per line, [text](url) becomes a link, **text** is bold, lines starting "> " become a quote block."""
     def mostly_zh(x):
         c = len(re.findall(r"[\u4e00-\u9fff]", x)); l = len(re.findall(r"[A-Za-z]", x))
         return c > 0 and c * 2 >= l
     def para(x):
         h = esc(x)
         h = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", lambda mo: '<a class="inl" href="' + mo.group(2) + '" target="_blank" rel="noopener">' + mo.group(1) + "</a>", h)
+        h = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", h)
         return "<p" + (' class="zh"' if mostly_zh(x) else "") + ">" + h + "</p>"
     out, q = [], []
     for x in [l for l in t.split("\n") if l.strip()] + [""]:
