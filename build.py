@@ -228,8 +228,7 @@ def writing_post_li(w, i, lang):
     sm = '<div class="sum post" hidden>' + paras + '<p class="attr">' + esc(("Chris Pereira (彭家荣), " + d_en(w[0])) if not zh else ("彭家荣 · " + d_zh(w[0]))) + "</p></div>"
     date = d_zh(w[0]) if zh else d_en(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""
-    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><span class="src" title="' + lbl + '">'
-            + lbl + '</span><a class="what in' + (" zh" if zh else "") + '" href="' + articles.path_for(w, writing_id(w), lang) + '">' + esc(title) + '</a><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
+    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><a class="what in' + (" zh" if zh else "") + '" href="' + articles.path_for(w, writing_id(w), lang) + '">' + esc(title) + '</a><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
 
 
 def writing_li(w, i, lang):
@@ -252,13 +251,12 @@ def writing_li(w, i, lang):
                 + '<a href="' + esc(w[7]) + '" target="_blank" rel="noopener">' + ("Read on Substack ↗" if lang == "en" else "在 Substack 阅读 ↗") + "</a>"
         if full:
             tail = '<a href="' + full + '">' + ("Read the full article →" if lang == "en" else "阅读全文 →") + "</a>" \
-                + "".join('<a class="also" href="' + esc(u) + '" target="_blank" rel="noopener">' + (("Also on " + n) if lang == "en" else ("也发布于 " + n)) + " ↗</a>"
-                          for u, n in articles.elsewhere(w))
+                + "".join('<a class="also" href="' + esc(u) + '" target="_blank" rel="noopener">' + articles.also(n, k, lang) + " ↗</a>"
+                          for k, (u, n) in enumerate(articles.elsewhere(w)))
         sm = '<div class="sum" hidden><p>' + esc(w[5]) + "</p>" + tail + "</div>"
     date = d_en(w[0]) if lang == "en" else d_zh(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""
-    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><span class="src" title="' + esc(w[1]) + '">'
-            + esc(src_label(w[1], lang)) + "</span>" + t + '<span class="dek">' + esc(w[3]) + "</span>" + b + sm + "</li>")
+    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + "</time>" + t + '<span class="dek">' + esc(w[3]) + "</span>" + b + sm + "</li>")
 
 
 def put_list(page, ul_id, items_html):
@@ -272,7 +270,7 @@ def latest_html(WRITING, MEDIA, lang):
     zh = lang == "zh"
     dt = lambda d: '<time datetime="' + d + '">' + (d_zh(d) if zh else d_en(d)) + "</time>"
     def row(href, d, src, title, out):
-        return ('<li><a href="' + esc(href) + '"' + (' target="_blank" rel="noopener"' if out else "") + '><span class="lm">' + dt(d) + "<b>" + esc(src) + "</b></span>"
+        return ('<li><a href="' + esc(href) + '"' + (' target="_blank" rel="noopener"' if out else "") + '><span class="lm">' + dt(d) + ("<b>" + esc(src) + "</b>" if src else "") + "</span>"
                 + '<span class="lt' + (" zh" if has_zh(title) else "") + '">' + esc(title) + "</span></a></li>")
     wr, md = "", ""
     # the Chinese page shows pieces in Chinese; the English page shows everything, with the translated title for Chinese pieces
@@ -281,7 +279,7 @@ def latest_html(WRITING, MEDIA, lang):
     for w in own[:3]:
         p = articles.path_for(w, writing_id(w), lang)
         title = (w[6] if len(w) > 6 and w[6] and not zh and has_zh(w[2]) else (w[10] if zh and articles.is_post(w) and w[10] else w[2]))
-        wr += row(p or w[4] or "#writing", w[0], src_label(w[1], lang), title, bool(w[4] and not p))
+        wr += row(p or w[4] or "#writing", w[0], "In Chinese" if not zh and has_zh(w[2]) else "", title, bool(w[4] and not p))
     for m in mine[:3]:
         title = m[8] if (not zh and len(m) > 8 and m[8] and has_zh(m[3])) else m[3]
         md += row("#" + media_id(m), m[0], (OUTLET_TR.get(m[2]) or m[2]) if not zh else m[2], title, False)
@@ -289,13 +287,14 @@ def latest_html(WRITING, MEDIA, lang):
     return ('<!--latest--><section class="latest" aria-label="' + ("最新内容" if zh else "Latest") + '"><div class="wrap"><div><h2>' + h[0] + "</h2><ul>" + wr + "</ul></div><div><h2>" + h[1] + "</h2><ul>" + md + "</ul></div></div></section><!--/latest-->")
 
 
-LATEST_CSS = (".latest{padding-block:26px 28px;background:var(--paper)}.latest .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:44px}.latest .wrap>div{display:grid;grid-row:span 4;grid-template-rows:subgrid}.latest ul{display:contents!important}"
+LATEST_CSS = ("@media(min-width:601px){.media.wlist li{grid-template-columns:96px minmax(0,1.5fr) minmax(0,1.1fr) 118px}html[lang^=zh] .media.wlist li{grid-template-columns:116px minmax(0,1.5fr) minmax(0,1.1fr) 118px}}"
+              ".latest{padding-block:26px 28px;background:var(--paper)}.latest .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto auto;column-gap:44px}.latest .wrap>div{display:grid;grid-row:span 4;grid-template-rows:subgrid}.latest ul{display:contents!important}"
               ".latest h2{font:600 13px var(--display);letter-spacing:.02em;color:var(--red);margin:0 0 4px;padding-bottom:8px;border-bottom:1px solid var(--ink)}"
               ".latest ul{list-style:none;margin:0;padding:0}.latest li{border-bottom:1px solid var(--hair)}.latest li a{display:block;padding:10px 0 11px;color:var(--ink);text-decoration:none}"
               ".latest li a:hover .lt{color:var(--red);text-decoration:underline;text-underline-offset:3px}"
               ".lm{display:flex;gap:10px;font:500 13px var(--display);color:var(--muted)}.lm b{font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lm time{white-space:nowrap}"
               ".lt{display:block;margin-top:2px;font:600 17px/1.35 var(--display)}.media a.what.in::after{content:none}.sum a.also{font-weight:500;margin-left:16px}"
-              "@media (max-width:700px){.latest{padding-block:18px 20px}.latest .wrap{grid-template-columns:1fr;grid-template-rows:none}.latest .wrap>div+div{margin-top:18px}.sum a.also{display:inline-block;margin-left:0;margin-top:8px}}")
+              "@media (max-width:700px){.latest{padding-block:18px 20px}.latest .wrap{grid-template-columns:1fr;grid-template-rows:none}.latest .wrap>div+div{margin-top:18px}.sum a.also{display:block;width:fit-content;margin:8px 0 0}}")
 
 
 def put_latest(page, WRITING, MEDIA, lang):

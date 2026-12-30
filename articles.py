@@ -17,7 +17,7 @@ SITE = "https://chrisjpereira.com"
 PERSON = SITE + "/#person"
 CHRIS = "Chris Pereira 彭家荣"
 FULL = json.load(open("data/fulltext.json", encoding="utf-8"))
-FIRST = {"LinkedIn": "LinkedIn", "Substack": "Substack", "WeChat": "WeChat 美讯彭家荣", "Qizan": "WeChat 美讯彭家荣"}
+ZH_NAME = {"LinkedIn": "领英", "WeChat": "微信公众号", "Qizan 奇赞": "奇赞"}
 
 
 def esc(s):
@@ -38,6 +38,13 @@ def path_for(w, wid, lang="en"):
         return ("/zh" if lang == "zh" and w[9] else "") + "/writing/" + slugify(w[2]) + "/"
     f = FULL.get(wid)
     return (("/zh" if f["lang"] == "zh" else "") + "/writing/" + f["slug"] + "/") if f else ""
+
+
+def also(n, k, lang):
+    """Link text for the k-th other place a piece is posted: "Also posted on LinkedIn", then "and on Substack"."""
+    if lang == "zh":
+        return ("也发布于" if k == 0 else "以及") + ZH_NAME.get(n, n)
+    return ("Also posted on " if k == 0 else "and on ") + n
 
 
 def elsewhere(w):
@@ -126,9 +133,9 @@ def page(it, prev, nxt):
     names = [n.replace(CHRIS, "彭家荣" if zh else "Chris Pereira") for n in by]
     byline = ("" if zh else "By ") + ("、".join(names) if zh else (", ".join(names[:-1]) + " and " + names[-1] if len(names) > 1 else names[0]))
     date = '<time datetime="' + w[0] + '">' + (d_zh(w[0]) if zh else d_en(w[0])) + "</time>"
-    first = "" if is_post(w) else (("首发于" + {"WeChat": "微信公众号“美讯彭家荣”", "Qizan": "微信公众号“美讯彭家荣”"}.get(w[1], w[1])) if zh else "First published on " + FIRST.get(w[1], w[1]))
+    first = ""  # where else it is posted goes at the foot of the page only (Chris, 30 Dec 2026)
     meta = byline + " · " + date + (" · " + first if first else "")
-    links = ['<a href="' + esc(u) + '" target="_blank" rel="noopener">' + (("在 " + n + " 阅读原文") if zh else "Read it on " + n) + " ↗</a>" for u, n in elsewhere(w)]
+    links = ['<a href="' + esc(u) + '" target="_blank" rel="noopener">' + also(n, k, lang) + " ↗</a>" for k, (u, n) in enumerate(elsewhere(w))]
     back = ('<a class="back" href="/zh/#writing">← 全部文章</a>' if zh else '<a class="back" href="/#writing">← My Writing</a>')
     short = ""
     if w[5] and not is_post(w):
@@ -156,7 +163,7 @@ def page(it, prev, nxt):
             + '<main id="top"><article class="art" lang="' + ("zh-CN" if zh else "en") + '">' + back + "<h1>" + esc(it["title"]) + "</h1>"
             + ('<p class="dek"' + (' lang="en"' if zh and not re.search(r"[\u4e00-\u9fff]", dek) else "") + ">" + esc(dek) + "</p>" if dek else "")
             + '<p class="meta">' + meta + "</p>" + short + '<div class="body' + (" zhb" if zh else "") + '">' + it["body"] + "</div>"
-            + '<div class="orig">' + ("<p>" + " · ".join(links) + "</p>" if links else "") + sub + "</div>" + pn + "</article></main>\n\n" + foot + "\n</body>\n</html>\n")
+            + '<div class="orig">' + ("<p>" + " ".join(links) + "</p>" if links else "") + sub + "</div>" + pn + "</article></main>\n\n" + foot + "\n</body>\n</html>\n")
 
 
 def items():
