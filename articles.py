@@ -179,7 +179,7 @@ def page(it, more):
         {"@type": "Article", "@id": url + "#article", "url": url, "mainEntityOfPage": url, "headline": it["title"][:110], "description": it["desc"],
          "datePublished": w[0], "inLanguage": "zh-CN" if zh else "en", "isAccessibleForFree": True,
          "author": [({"@id": PERSON, "@type": "Person", "name": "Chris Pereira", "alternateName": "彭家荣", "url": SITE + "/"} if n == CHRIS else {"@type": "Person", "name": n}) for n in by],
-         "publisher": {"@id": PERSON}, "image": SITE + "/img/hero-websummit-d.jpg"},
+         "publisher": {"@id": PERSON}, "image": SITE + "/img/hero-websummit-b.jpg"},
         {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "彭家荣" if zh else "Chris Pereira", "item": SITE + ("/zh/" if zh else "/")},
                                                         {"@type": "ListItem", "position": 2, "name": it["title"], "item": url}]}]}
     if zh and len(w) > 6 and w[6]:
