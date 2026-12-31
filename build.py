@@ -272,7 +272,7 @@ def latest_html(WRITING, MEDIA, lang):
     dt = lambda d: '<time datetime="' + d + '">' + (d_zh(d) if zh else d_en(d)) + "</time>"
     def row(href, d, src, title, out):
         return ('<li><a href="' + esc(href) + '"' + (' target="_blank" rel="noopener"' if out else "") + '><span class="lm">' + dt(d) + ("<b>" + esc(src) + "</b>" if src else "") + "</span>"
-                + '<span class="lt' + (" zh" if has_zh(title) else "") + '">' + esc(title) + "</span></a></li>")
+                + '<span class="lt' + (" zh" if has_zh(title) else "") + '" title="' + esc(title) + '">' + esc(title) + "</span></a></li>")
     wr, md = "", ""
     # the Chinese page shows pieces in Chinese; the English page shows everything, with the translated title for Chinese pieces
     own = [w for w in WRITING if has_zh(w[2]) or (articles.is_post(w) and w[9])] if zh else WRITING
@@ -295,6 +295,15 @@ LATEST_CSS = ("@media(min-width:601px){.media.wlist li{grid-template-columns:96p
               ".latest li a:hover .lt{color:var(--red);text-decoration:underline;text-underline-offset:3px}"
               ".lm{display:flex;gap:10px;font:500 13px var(--display);color:var(--muted)}.lm b{font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lm time{white-space:nowrap}"
               ".lt{display:block;margin-top:2px;font:600 17px/1.35 var(--display)}.media a.what.in::after{content:none}.sum a.also{font-weight:500;margin-left:16px}"
+              # even spacing (Chris, 30 Dec 2026): one-line titles so every row is the same height; sections, facts and lists tightened and lined up
+              "@media (max-width:900px){main .seen .wrap{padding-inline:20px}main .facts .f:first-child,main .facts .f:nth-child(3){padding-left:0}}"
+              "@media (min-width:701px){.lt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.latest .wrap>div,.latest li,.latest li a{min-width:0}.latest .wrap>div{grid-template-columns:minmax(0,1fr)}.latest{padding-block:22px 24px}}"
+              "@media (min-width:901px){#media,#writing,#speaking,#about{padding-block:40px}.facts .f{padding-block:20px}.facts .f:first-child{padding-left:0}"
+              "main .seen .wrap{width:calc(100% - 40px);max-width:1080px;padding-inline:0}"
+              ".media.wlist li{grid-template-columns:96px minmax(0,1.5fr) minmax(0,1.1fr) 118px}html[lang^=zh] .media.wlist li{grid-template-columns:116px minmax(0,1.5fr) minmax(0,1.1fr) 118px}"
+              ".wlist .tcell{min-width:0}.wlist .tcell .en{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.finder .fbiz{margin-top:-4px}.finder .wrap{gap:16px;padding-block:24px 22px}"
+              ".talks{margin-bottom:28px}.topics,.tkl{margin-bottom:14px}.logowall.two{margin-top:28px}.logowall.two>div+div{margin-top:18px}.training{margin-top:20px}"
+              ".ab-h{margin-top:26px;padding-top:22px}.press{margin-top:26px;padding-top:22px}.press .ab-h{margin-top:8px;padding-top:0}}"
               "@media (max-width:700px){.latest{padding-block:18px 20px}.latest .wrap{grid-template-columns:1fr;grid-template-rows:none}.latest .wrap>div+div{margin-top:18px}.sum a.also{display:block;width:fit-content;margin:8px 0 0}}")
 
 
