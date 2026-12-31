@@ -212,24 +212,18 @@ def src_label(s, lang):
 
 
 def writing_post_li(w, i, lang):
-    """Chris's own piece posted directly on the site: w[7]=="post", w[8] English text, w[9] Chinese text, w[10] Chinese title, w[11] Chinese dek."""
-    lbl, b_off, b_on = POST_UI[lang]
+    """Chris's own piece posted directly on the site: w[7]=="post", w[5]/w[16] English/Chinese short summary, w[8]/w[9] English/Chinese text,
+    w[10] Chinese title, w[11] Chinese dek. Opens to a short summary with a link to the full article, like every other row (Chris, 30 Dec 2026)."""
     zh = lang == "zh"
     title = w[10] if zh and w[10] else w[2]
-    dek = w[11] if zh and len(w) > 11 and w[11] else w[3]
-    body = w[9] if zh and w[9] else w[8]
-    b = '<button type="button" class="sumbtn" aria-expanded="false" data-off="' + b_off + '" data-on="' + b_on + '">' + b_off + "</button>"
-    paras = md_p(body)
-    if len(w) > 12 and w[12]:  # optional photo, shown after the first paragraph
-        cap = (w[15] if zh and len(w) > 15 and w[15] else (w[14] if len(w) > 14 else ""))
-        img = ('<figure><img src="/' + esc(w[12]) + '" alt="' + esc(w[13] if len(w) > 13 else "") + '" loading="lazy" width="1200" height="900">'
-               + ('<figcaption>' + esc(cap) + '</figcaption>' if cap else "") + "</figure>")
-        k = paras.find("</p>") + 4
-        paras = paras[:k] + img + paras[k:]
-    sm = '<div class="sum post" hidden>' + paras + '<p class="attr">' + esc(("Chris Pereira (彭家荣), " + d_en(w[0])) if not zh else ("彭家荣 · " + d_zh(w[0]))) + "</p></div>"
+    dek = w[11] if zh and w[11] else w[3]
+    summary = w[16] if zh and len(w) > 16 and w[16] else w[5]
+    full = articles.path_for(w, writing_id(w), lang)
+    b = '<button type="button" class="sumbtn" aria-expanded="false">' + UI[lang]["sum"] + "</button>"
+    sm = '<div class="sum" hidden><p>' + esc(summary) + '</p><a href="' + full + '">' + ("阅读全文 →" if zh else "Read the full article →") + "</a></div>"
     date = d_zh(w[0]) if zh else d_en(w[0])
     cls = ' class="x"' if i >= WLIMIT else ""
-    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><a class="what in' + (" zh" if zh else "") + '" href="' + articles.path_for(w, writing_id(w), lang) + '">' + esc(title) + '</a><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
+    return ("<li" + cls + ' id="' + writing_id(w) + '"><time datetime="' + w[0] + '">' + date + '</time><a class="what in' + (" zh" if zh else "") + '" href="' + full + '">' + esc(title) + '</a><span class="dek">' + esc(dek) + "</span>" + b + sm + "</li>")
 
 
 def writing_li(w, i, lang):
