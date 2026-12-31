@@ -457,7 +457,7 @@ footer{background:var(--red-deep);color:#fff}footer .wrap{padding-top:18px;paddi
 
 <main id="top">
   <section class="hero">
-    <div class="herophoto"><picture><source media="(max-width:900px)" srcset="img/hero-websummit-b-mobile.jpg"><img class="herobg" src="img/hero-websummit-b.jpg" width="1600" height="1067" fetchpriority="high" alt="Chris Pereira speaking on stage at Web Summit Lisbon, November 2026"></picture></div>
+    <div class="herophoto"><picture><source media="(max-width:900px)" srcset="img/hero-websummit-d-mobile.jpg"><img class="herobg" src="img/hero-websummit-d.jpg" width="1600" height="1067" fetchpriority="high" alt="Chris Pereira speaking on stage at Web Summit Lisbon, November 2026"></picture></div>
     <div class="wrap">
       <div class="copy">
         <span class="label">Author, commentator and founder of iMpact 美讯</span>
@@ -1039,6 +1039,7 @@ document.querySelector(".fchips").addEventListener("click",function(e){var b=e.t
 box.addEventListener("click",function(e){var a=e.target.closest("a[data-id]");if(!a)return;var id=a.dataset.id;if(id.indexOf("idea-")===0){e.preventDefault();var li=document.getElementById(id);li.classList.add("open","hit");li.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){li.classList.remove("hit")},2600)}});
 document.querySelectorAll(".ideas>li").forEach(function(li){var d=li.querySelector(":scope>div");if(d&&!d.querySelector(".imore")){var s=document.createElement("span");s.className="imore";s.textContent=MORE+" ▾";d.appendChild(s)}li.addEventListener("click",function(e){if(e.target.closest("a"))return;li.classList.add("open")})});
 })();</script>
+
 
 
 
