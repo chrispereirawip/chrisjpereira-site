@@ -684,3 +684,4 @@ if __name__ == "__main__":
     ideas.build()
     articles.build()  # /writing/<slug>/ and /zh/writing/<slug>/ + their sitemap rows
     videos.build()  # watch pages /video/<slug>/ and sitemap-video.xml
+    premium.sync_pages()  # shared premium layer on every page but the two homepages (premium.py)
